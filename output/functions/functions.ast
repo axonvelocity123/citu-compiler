@@ -1,0 +1,896 @@
+{
+  "kind": "Program",
+  "line": 5,
+  "col": 1,
+  "source": "examples/functions.citu",
+  "functions": [
+    {
+      "kind": "Function",
+      "line": 5,
+      "col": 1,
+      "name": "add",
+      "ret_type": "int",
+      "params": [
+        {
+          "kind": "Param",
+          "line": 5,
+          "col": 9,
+          "name": "a",
+          "var_type": "int"
+        },
+        {
+          "kind": "Param",
+          "line": 5,
+          "col": 16,
+          "name": "b",
+          "var_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "line": 6,
+        "col": 1,
+        "body": [
+          {
+            "kind": "Return",
+            "line": 7,
+            "col": 5,
+            "value": {
+              "kind": "Binary",
+              "line": 7,
+              "col": 14,
+              "op": "+",
+              "left": {
+                "kind": "Var",
+                "line": 7,
+                "col": 12,
+                "name": "a"
+              },
+              "right": {
+                "kind": "Var",
+                "line": 7,
+                "col": 16,
+                "name": "b"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "line": 10,
+      "col": 1,
+      "name": "factorial",
+      "ret_type": "int",
+      "params": [
+        {
+          "kind": "Param",
+          "line": 10,
+          "col": 15,
+          "name": "n",
+          "var_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "line": 11,
+        "col": 1,
+        "body": [
+          {
+            "kind": "If",
+            "line": 12,
+            "col": 5,
+            "cond": {
+              "kind": "Binary",
+              "line": 12,
+              "col": 13,
+              "op": "<=",
+              "left": {
+                "kind": "Var",
+                "line": 12,
+                "col": 11,
+                "name": "n"
+              },
+              "right": {
+                "kind": "IntLit",
+                "line": 12,
+                "col": 16,
+                "value": 1
+              }
+            },
+            "then": {
+              "kind": "Block",
+              "line": 13,
+              "col": 5,
+              "body": [
+                {
+                  "kind": "Return",
+                  "line": 14,
+                  "col": 9,
+                  "value": {
+                    "kind": "IntLit",
+                    "line": 14,
+                    "col": 16,
+                    "value": 1
+                  }
+                }
+              ]
+            },
+            "orelse": null
+          },
+          {
+            "kind": "Return",
+            "line": 16,
+            "col": 5,
+            "value": {
+              "kind": "Binary",
+              "line": 16,
+              "col": 14,
+              "op": "*",
+              "left": {
+                "kind": "Var",
+                "line": 16,
+                "col": 12,
+                "name": "n"
+              },
+              "right": {
+                "kind": "Call",
+                "line": 16,
+                "col": 16,
+                "name": "factorial",
+                "args": [
+                  {
+                    "kind": "Binary",
+                    "line": 16,
+                    "col": 28,
+                    "op": "-",
+                    "left": {
+                      "kind": "Var",
+                      "line": 16,
+                      "col": 26,
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "IntLit",
+                      "line": 16,
+                      "col": 30,
+                      "value": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "line": 19,
+      "col": 1,
+      "name": "gcd",
+      "ret_type": "int",
+      "params": [
+        {
+          "kind": "Param",
+          "line": 19,
+          "col": 9,
+          "name": "a",
+          "var_type": "int"
+        },
+        {
+          "kind": "Param",
+          "line": 19,
+          "col": 16,
+          "name": "b",
+          "var_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "line": 20,
+        "col": 1,
+        "body": [
+          {
+            "kind": "While",
+            "line": 21,
+            "col": 5,
+            "cond": {
+              "kind": "Binary",
+              "line": 21,
+              "col": 15,
+              "op": "!=",
+              "left": {
+                "kind": "Var",
+                "line": 21,
+                "col": 13,
+                "name": "b"
+              },
+              "right": {
+                "kind": "IntLit",
+                "line": 21,
+                "col": 18,
+                "value": 0
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "line": 22,
+              "col": 5,
+              "body": [
+                {
+                  "kind": "VarDecl",
+                  "line": 23,
+                  "col": 9,
+                  "var_type": "int",
+                  "name": "r",
+                  "init": {
+                    "kind": "Binary",
+                    "line": 23,
+                    "col": 19,
+                    "op": "%",
+                    "left": {
+                      "kind": "Var",
+                      "line": 23,
+                      "col": 17,
+                      "name": "a"
+                    },
+                    "right": {
+                      "kind": "Var",
+                      "line": 23,
+                      "col": 21,
+                      "name": "b"
+                    }
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "line": 24,
+                  "col": 9,
+                  "name": "a",
+                  "value": {
+                    "kind": "Var",
+                    "line": 24,
+                    "col": 13,
+                    "name": "b"
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "line": 25,
+                  "col": 9,
+                  "name": "b",
+                  "value": {
+                    "kind": "Var",
+                    "line": 25,
+                    "col": 13,
+                    "name": "r"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Return",
+            "line": 27,
+            "col": 5,
+            "value": {
+              "kind": "Var",
+              "line": 27,
+              "col": 12,
+              "name": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "line": 30,
+      "col": 1,
+      "name": "fib",
+      "ret_type": "int",
+      "params": [
+        {
+          "kind": "Param",
+          "line": 30,
+          "col": 9,
+          "name": "n",
+          "var_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "line": 31,
+        "col": 1,
+        "body": [
+          {
+            "kind": "If",
+            "line": 32,
+            "col": 5,
+            "cond": {
+              "kind": "Binary",
+              "line": 32,
+              "col": 13,
+              "op": "<",
+              "left": {
+                "kind": "Var",
+                "line": 32,
+                "col": 11,
+                "name": "n"
+              },
+              "right": {
+                "kind": "IntLit",
+                "line": 32,
+                "col": 15,
+                "value": 2
+              }
+            },
+            "then": {
+              "kind": "Return",
+              "line": 33,
+              "col": 9,
+              "value": {
+                "kind": "Var",
+                "line": 33,
+                "col": 16,
+                "name": "n"
+              }
+            },
+            "orelse": null
+          },
+          {
+            "kind": "Return",
+            "line": 34,
+            "col": 5,
+            "value": {
+              "kind": "Binary",
+              "line": 34,
+              "col": 23,
+              "op": "+",
+              "left": {
+                "kind": "Call",
+                "line": 34,
+                "col": 12,
+                "name": "fib",
+                "args": [
+                  {
+                    "kind": "Binary",
+                    "line": 34,
+                    "col": 18,
+                    "op": "-",
+                    "left": {
+                      "kind": "Var",
+                      "line": 34,
+                      "col": 16,
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "IntLit",
+                      "line": 34,
+                      "col": 20,
+                      "value": 1
+                    }
+                  }
+                ]
+              },
+              "right": {
+                "kind": "Call",
+                "line": 34,
+                "col": 25,
+                "name": "fib",
+                "args": [
+                  {
+                    "kind": "Binary",
+                    "line": 34,
+                    "col": 31,
+                    "op": "-",
+                    "left": {
+                      "kind": "Var",
+                      "line": 34,
+                      "col": 29,
+                      "name": "n"
+                    },
+                    "right": {
+                      "kind": "IntLit",
+                      "line": 34,
+                      "col": 33,
+                      "value": 2
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "line": 37,
+      "col": 1,
+      "name": "average",
+      "ret_type": "float",
+      "params": [
+        {
+          "kind": "Param",
+          "line": 37,
+          "col": 15,
+          "name": "a",
+          "var_type": "int"
+        },
+        {
+          "kind": "Param",
+          "line": 37,
+          "col": 22,
+          "name": "b",
+          "var_type": "int"
+        },
+        {
+          "kind": "Param",
+          "line": 37,
+          "col": 29,
+          "name": "c",
+          "var_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "line": 38,
+        "col": 1,
+        "body": [
+          {
+            "kind": "Return",
+            "line": 39,
+            "col": 5,
+            "value": {
+              "kind": "Binary",
+              "line": 39,
+              "col": 24,
+              "op": "/",
+              "left": {
+                "kind": "Binary",
+                "line": 39,
+                "col": 19,
+                "op": "+",
+                "left": {
+                  "kind": "Binary",
+                  "line": 39,
+                  "col": 15,
+                  "op": "+",
+                  "left": {
+                    "kind": "Var",
+                    "line": 39,
+                    "col": 13,
+                    "name": "a"
+                  },
+                  "right": {
+                    "kind": "Var",
+                    "line": 39,
+                    "col": 17,
+                    "name": "b"
+                  }
+                },
+                "right": {
+                  "kind": "Var",
+                  "line": 39,
+                  "col": 21,
+                  "name": "c"
+                }
+              },
+              "right": {
+                "kind": "FloatLit",
+                "line": 39,
+                "col": 26,
+                "value": 3.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "line": 42,
+      "col": 1,
+      "name": "table",
+      "ret_type": "void",
+      "params": [
+        {
+          "kind": "Param",
+          "line": 42,
+          "col": 12,
+          "name": "n",
+          "var_type": "int"
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "line": 43,
+        "col": 1,
+        "body": [
+          {
+            "kind": "For",
+            "line": 44,
+            "col": 5,
+            "init": {
+              "kind": "VarDecl",
+              "line": 44,
+              "col": 10,
+              "var_type": "int",
+              "name": "i",
+              "init": {
+                "kind": "IntLit",
+                "line": 44,
+                "col": 18,
+                "value": 1
+              }
+            },
+            "cond": {
+              "kind": "Binary",
+              "line": 44,
+              "col": 23,
+              "op": "<=",
+              "left": {
+                "kind": "Var",
+                "line": 44,
+                "col": 21,
+                "name": "i"
+              },
+              "right": {
+                "kind": "IntLit",
+                "line": 44,
+                "col": 26,
+                "value": 5
+              }
+            },
+            "update": {
+              "kind": "Assign",
+              "line": 44,
+              "col": 29,
+              "name": "i",
+              "value": {
+                "kind": "Binary",
+                "line": 44,
+                "col": 30,
+                "op": "+",
+                "left": {
+                  "kind": "Var",
+                  "line": 44,
+                  "col": 29,
+                  "name": "i"
+                },
+                "right": {
+                  "kind": "IntLit",
+                  "line": 44,
+                  "col": 30,
+                  "value": 1
+                }
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "line": 45,
+              "col": 5,
+              "body": [
+                {
+                  "kind": "Printf",
+                  "line": 46,
+                  "col": 9,
+                  "format": "%d x %d = %d\n",
+                  "args": [
+                    {
+                      "kind": "Var",
+                      "line": 46,
+                      "col": 34,
+                      "name": "n"
+                    },
+                    {
+                      "kind": "Var",
+                      "line": 46,
+                      "col": 37,
+                      "name": "i"
+                    },
+                    {
+                      "kind": "Binary",
+                      "line": 46,
+                      "col": 42,
+                      "op": "*",
+                      "left": {
+                        "kind": "Var",
+                        "line": 46,
+                        "col": 40,
+                        "name": "n"
+                      },
+                      "right": {
+                        "kind": "Var",
+                        "line": 46,
+                        "col": 44,
+                        "name": "i"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "kind": "Function",
+      "line": 50,
+      "col": 1,
+      "name": "main",
+      "ret_type": "int",
+      "params": [],
+      "body": {
+        "kind": "Block",
+        "line": 51,
+        "col": 1,
+        "body": [
+          {
+            "kind": "Printf",
+            "line": 52,
+            "col": 5,
+            "format": "add(4, 9) = %d\n",
+            "args": [
+              {
+                "kind": "Call",
+                "line": 52,
+                "col": 32,
+                "name": "add",
+                "args": [
+                  {
+                    "kind": "IntLit",
+                    "line": 52,
+                    "col": 36,
+                    "value": 4
+                  },
+                  {
+                    "kind": "IntLit",
+                    "line": 52,
+                    "col": 39,
+                    "value": 9
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "Printf",
+            "line": 53,
+            "col": 5,
+            "format": "5! = %d\n",
+            "args": [
+              {
+                "kind": "Call",
+                "line": 53,
+                "col": 25,
+                "name": "factorial",
+                "args": [
+                  {
+                    "kind": "IntLit",
+                    "line": 53,
+                    "col": 35,
+                    "value": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "Printf",
+            "line": 54,
+            "col": 5,
+            "format": "10! = %d\n",
+            "args": [
+              {
+                "kind": "Call",
+                "line": 54,
+                "col": 26,
+                "name": "factorial",
+                "args": [
+                  {
+                    "kind": "IntLit",
+                    "line": 54,
+                    "col": 36,
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "Printf",
+            "line": 55,
+            "col": 5,
+            "format": "gcd(48, 18) = %d\n",
+            "args": [
+              {
+                "kind": "Call",
+                "line": 55,
+                "col": 34,
+                "name": "gcd",
+                "args": [
+                  {
+                    "kind": "IntLit",
+                    "line": 55,
+                    "col": 38,
+                    "value": 48
+                  },
+                  {
+                    "kind": "IntLit",
+                    "line": 55,
+                    "col": 42,
+                    "value": 18
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "Printf",
+            "line": 56,
+            "col": 5,
+            "format": "average = %f\n",
+            "args": [
+              {
+                "kind": "Call",
+                "line": 56,
+                "col": 30,
+                "name": "average",
+                "args": [
+                  {
+                    "kind": "IntLit",
+                    "line": 56,
+                    "col": 38,
+                    "value": 70
+                  },
+                  {
+                    "kind": "IntLit",
+                    "line": 56,
+                    "col": 42,
+                    "value": 82
+                  },
+                  {
+                    "kind": "IntLit",
+                    "line": 56,
+                    "col": 46,
+                    "value": 91
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "For",
+            "line": 58,
+            "col": 5,
+            "init": {
+              "kind": "VarDecl",
+              "line": 58,
+              "col": 10,
+              "var_type": "int",
+              "name": "k",
+              "init": {
+                "kind": "IntLit",
+                "line": 58,
+                "col": 18,
+                "value": 0
+              }
+            },
+            "cond": {
+              "kind": "Binary",
+              "line": 58,
+              "col": 23,
+              "op": "<",
+              "left": {
+                "kind": "Var",
+                "line": 58,
+                "col": 21,
+                "name": "k"
+              },
+              "right": {
+                "kind": "IntLit",
+                "line": 58,
+                "col": 25,
+                "value": 10
+              }
+            },
+            "update": {
+              "kind": "Assign",
+              "line": 58,
+              "col": 29,
+              "name": "k",
+              "value": {
+                "kind": "Binary",
+                "line": 58,
+                "col": 30,
+                "op": "+",
+                "left": {
+                  "kind": "Var",
+                  "line": 58,
+                  "col": 29,
+                  "name": "k"
+                },
+                "right": {
+                  "kind": "IntLit",
+                  "line": 58,
+                  "col": 30,
+                  "value": 1
+                }
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "line": 59,
+              "col": 5,
+              "body": [
+                {
+                  "kind": "Printf",
+                  "line": 60,
+                  "col": 9,
+                  "format": "fib(%d) = %d\n",
+                  "args": [
+                    {
+                      "kind": "Var",
+                      "line": 60,
+                      "col": 34,
+                      "name": "k"
+                    },
+                    {
+                      "kind": "Call",
+                      "line": 60,
+                      "col": 37,
+                      "name": "fib",
+                      "args": [
+                        {
+                          "kind": "Var",
+                          "line": 60,
+                          "col": 41,
+                          "name": "k"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "kind": "ExprStmt",
+            "line": 63,
+            "col": 5,
+            "expr": {
+              "kind": "Call",
+              "line": 63,
+              "col": 5,
+              "name": "table",
+              "args": [
+                {
+                  "kind": "IntLit",
+                  "line": 63,
+                  "col": 11,
+                  "value": 7
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Return",
+            "line": 64,
+            "col": 5,
+            "value": {
+              "kind": "IntLit",
+              "line": 64,
+              "col": 12,
+              "value": 0
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

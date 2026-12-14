@@ -1,0 +1,66 @@
+#include <stdio.h>
+
+// loops.citu : jabtak, for, agar and magar
+
+int main()
+{
+    int i = 1;
+    int sum = 0;
+    jabtak (i <= 10)
+    {
+        sum = sum + i;
+        i = i + 1;
+    }
+    printf("sum of 1 to 10 = %d\n", sum);
+
+    printf("even or odd:\n");
+    for (int n = 1; n <= 6; n++)
+    {
+        agar (n % 2 == 0)
+        {
+            printf("%d is even\n", n);
+        }
+        magar
+        {
+            printf("%d is odd\n", n);
+        }
+    }
+
+    int marks = 72;
+    agar (marks >= 85)
+        printf("grade A\n");
+    magar agar (marks >= 70)
+        printf("grade B\n");
+    magar agar (marks >= 50)
+        printf("grade C\n");
+    magar
+        printf("fail\n");
+
+    printf("primes up to 30:\n");
+    for (int p = 2; p <= 30; p++)
+    {
+        int isprime = 1;
+        for (int d = 2; d * d <= p; d++)
+        {
+            agar (p % d == 0)
+            {
+                isprime = 0;
+                break;
+            }
+        }
+        agar (isprime)
+            printf("%d\n", p);
+    }
+
+    printf("odd numbers up to 10 using continue:\n");
+    int k = 0;
+    jabtak (k < 10)
+    {
+        k++;
+        agar (k % 2 == 0)
+            continue;
+        printf("%d ", k);
+    }
+    printf("\n");
+    return 0;
+}

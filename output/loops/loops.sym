@@ -1,0 +1,25 @@
+# citu symbol table v1
+# SCOPE	id	parent	owner
+# SYMBOL	id	scope	name	kind	type	line	params
+SCOPE	0	-	global
+SCOPE	1	0	main
+SCOPE	2	1	block@10
+SCOPE	3	1	for@17
+SCOPE	4	3	block@18
+SCOPE	5	4	block@20
+SCOPE	6	4	block@24
+SCOPE	7	1	for@40
+SCOPE	8	7	block@41
+SCOPE	9	8	for@43
+SCOPE	10	9	block@44
+SCOPE	11	10	block@46
+SCOPE	12	1	block@58
+SYMBOL	1	0	main	func	int	5	-
+SYMBOL	2	1	i	var	int	7	-
+SYMBOL	3	1	sum	var	int	8	-
+SYMBOL	4	3	n	var	int	17	-
+SYMBOL	5	1	marks	var	int	29	-
+SYMBOL	6	7	p	var	int	40	-
+SYMBOL	7	8	isprime	var	int	42	-
+SYMBOL	8	9	d	var	int	43	-
+SYMBOL	9	1	k	var	int	56	-

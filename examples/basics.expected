@@ -1,0 +1,21 @@
+a = 17, b = 5
+a + b = 22
+a - b = 12
+a * b = 85
+a / b = 3
+a % b = 2
+total = 88
+price = 42.500000
+price / 4 = 10.62
+price stored in an int = 42
+neg = -7
+a > b gives 1
+a == b gives 0
+both true: 1
+either true: 0
+not: 1
+total after updates = 186
+total = 186
+inner x = 100
+outer x = 1
+seconds in a day = 86400

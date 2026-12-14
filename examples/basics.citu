@@ -1,0 +1,56 @@
+#include <stdio.h>
+
+// basics.citu : variables, arithmetic, conversions and printf
+
+int main()
+{
+    int a = 17;
+    int b = 5;
+    float rate = 2.5;
+    int total = 0;
+
+    printf("a = %d, b = %d\n", a, b);
+    printf("a + b = %d\n", a + b);
+    printf("a - b = %d\n", a - b);
+    printf("a * b = %d\n", a * b);
+    printf("a / b = %d\n", a / b);
+    printf("a %% b = %d\n", a % b);
+
+    total = a * b + 3;
+    printf("total = %d\n", total);
+
+    float price = a * rate;
+    printf("price = %f\n", price);
+    printf("price / 4 = %.2f\n", price / 4);
+
+    int whole = price;
+    printf("price stored in an int = %d\n", whole);
+
+    int neg = -a + b * 2;
+    printf("neg = %d\n", neg);
+
+    printf("a > b gives %d\n", a > b);
+    printf("a == b gives %d\n", a == b);
+    printf("both true: %d\n", (a > b) && (b > 0));
+    printf("either true: %d\n", (a < b) || (b > 10));
+    printf("not: %d\n", !(a == b));
+
+    total += 7;
+    total -= 2;
+    total *= 2;
+    printf("total after updates = %d\n", total);
+    total++;
+    total--;
+    printf("total = %d\n", total);
+
+    int x = 1;
+    {
+        int x = 100;
+        printf("inner x = %d\n", x);
+    }
+    printf("outer x = %d\n", x);
+
+    int seconds = 60 * 60 * 24;
+    printf("seconds in a day = %d\n", seconds);
+    return 0;
+}

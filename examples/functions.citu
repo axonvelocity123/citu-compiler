@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+// functions.citu : functions, parameters, return values and recursion
+
+int add(int a, int b)
+{
+    return a + b;
+}
+
+int factorial(int n)
+{
+    agar (n <= 1)
+    {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+int gcd(int a, int b)
+{
+    jabtak (b != 0)
+    {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+int fib(int n)
+{
+    agar (n < 2)
+        return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+float average(int a, int b, int c)
+{
+    return (a + b + c) / 3.0;
+}
+
+void table(int n)
+{
+    for (int i = 1; i <= 5; i++)
+    {
+        printf("%d x %d = %d\n", n, i, n * i);
+    }
+}
+
+int main()
+{
+    printf("add(4, 9) = %d\n", add(4, 9));
+    printf("5! = %d\n", factorial(5));
+    printf("10! = %d\n", factorial(10));
+    printf("gcd(48, 18) = %d\n", gcd(48, 18));
+    printf("average = %f\n", average(70, 82, 91));
+
+    for (int k = 0; k < 10; k++)
+    {
+        printf("fib(%d) = %d\n", k, fib(k));
+    }
+
+    table(7);
+    return 0;
+}

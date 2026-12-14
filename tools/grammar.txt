@@ -1,0 +1,51 @@
+program       -> function_list
+function_list -> function function_list | eps
+function      -> type ID LPAREN params RPAREN block
+type          -> INT | FLOAT | VOID
+var_type      -> INT | FLOAT
+params        -> VOID | param param_tail | eps
+param_tail    -> COMMA param param_tail | eps
+param         -> var_type ID
+block         -> LBRACE item_list RBRACE
+item_list     -> item item_list | eps
+item          -> var_decl SEMI | statement
+var_decl      -> var_type ID init_opt
+init_opt      -> ASSIGN expr | eps
+statement     -> block | if_stmt | while_stmt | for_stmt | return_stmt | break_stmt | continue_stmt | printf_stmt | simple_stmt SEMI
+simple_stmt   -> ID simple_tail
+simple_tail   -> assign_op expr | INC | DEC | LPAREN args RPAREN
+assign_op     -> ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
+if_stmt       -> AGAR LPAREN expr RPAREN statement else_part
+else_part     -> MAGAR statement | eps
+while_stmt    -> JABTAK LPAREN expr RPAREN statement
+for_stmt      -> FOR LPAREN for_init SEMI for_cond SEMI for_update RPAREN statement
+for_init      -> var_decl | simple_stmt | eps
+for_cond      -> expr | eps
+for_update    -> simple_stmt | eps
+return_stmt   -> RETURN return_val SEMI
+return_val    -> expr | eps
+break_stmt    -> BREAK SEMI
+continue_stmt -> CONTINUE SEMI
+printf_stmt   -> PRINTF LPAREN STRING_LIT print_args RPAREN SEMI
+print_args    -> COMMA expr print_args | eps
+args          -> expr expr_tail | eps
+expr_tail     -> COMMA expr expr_tail | eps
+expr          -> and_expr or_tail
+or_tail       -> OR and_expr or_tail | eps
+and_expr      -> eq_expr and_tail
+and_tail      -> AND eq_expr and_tail | eps
+eq_expr       -> rel_expr eq_tail
+eq_tail       -> eqop rel_expr eq_tail | eps
+eqop          -> EQ | NE
+rel_expr      -> add_expr rel_tail
+rel_tail      -> relop add_expr rel_tail | eps
+relop         -> LT | LE | GT | GE
+add_expr      -> mul_expr add_tail
+add_tail      -> addop mul_expr add_tail | eps
+addop         -> PLUS | MINUS
+mul_expr      -> unary mul_tail
+mul_tail      -> mulop unary mul_tail | eps
+mulop         -> STAR | SLASH | PERCENT
+unary         -> MINUS unary | NOT unary | primary
+primary       -> INT_LIT | FLOAT_LIT | ID call_opt | LPAREN expr RPAREN
+call_opt      -> LPAREN args RPAREN | eps
