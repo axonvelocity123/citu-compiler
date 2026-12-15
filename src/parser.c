@@ -28,7 +28,7 @@ static int at_type(void)
 
 static int at_assign(void)
 {
-    return at(T_ASSIGN) || at(T_PLUS_ASSIGN) || at(T_MINUS_ASSIGN) || at(T_STAR_ASSIGN) ||
+    return at(T_LAGADO) || at(T_PLUS_ASSIGN) || at(T_MINUS_ASSIGN) || at(T_STAR_ASSIGN) ||
            at(T_SLASH_ASSIGN);
 }
 
@@ -199,7 +199,7 @@ static Node *var_decl(void)
     Node *n = at_token(K_VarDecl, type_tok);
     n->text = xstrdup(type_tok->lexeme);
     n->name = xstrdup(name->lexeme);
-    if (at(T_ASSIGN)) {
+    if (at(T_LAGADO)) {
         advance();
         n->a = expr();
     }
@@ -212,7 +212,7 @@ static Node *simple_stmt(void)
     if (at_assign()) {
         const Token *op_tok = advance();
         Node *value = expr();
-        if (op_tok->type != T_ASSIGN) {
+        if (op_tok->type != T_LAGADO) {
             Node *target = at_token(K_Var, name_tok);
             target->name = xstrdup(name_tok->lexeme);
             Node *bin = at_token(K_Binary, op_tok);
@@ -248,7 +248,7 @@ static Node *simple_stmt(void)
         stmt->a = call;
         return stmt;
     }
-    fail("'=', '++', '--' or '('");
+    fail("'lagado', '++', '--' or '('");
     return NULL;
 }
 
@@ -280,7 +280,7 @@ static Node *while_stmt(void)
 
 static Node *for_stmt(void)
 {
-    const Token *kw = expect(T_FOR);
+    const Token *kw = expect(T_KELIYE);
     expect(T_LPAREN);
     Node *n = at_token(K_For, kw);
     if (at_type()) {
@@ -303,7 +303,7 @@ static Node *for_stmt(void)
 
 static Node *return_stmt(void)
 {
-    const Token *kw = expect(T_RETURN);
+    const Token *kw = expect(T_WAPSI);
     Node *n = at_token(K_Return, kw);
     if (!at(T_SEMI)) {
         n->a = expr();
@@ -339,16 +339,16 @@ static Node *statement(void)
     if (at(T_JABTAK)) {
         return while_stmt();
     }
-    if (at(T_FOR)) {
+    if (at(T_KELIYE)) {
         return for_stmt();
     }
-    if (at(T_RETURN)) {
+    if (at(T_WAPSI)) {
         return return_stmt();
     }
-    if (at(T_BREAK) || at(T_CONTINUE)) {
+    if (at(T_TORO) || at(T_LAGERHO)) {
         const Token *tok = advance();
         expect(T_SEMI);
-        return at_token(tok->type == T_BREAK ? K_Break : K_Continue, tok);
+        return at_token(tok->type == T_TORO ? K_Break : K_Continue, tok);
     }
     if (at(T_PRINTF)) {
         return printf_stmt();
