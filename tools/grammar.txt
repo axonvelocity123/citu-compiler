@@ -10,22 +10,22 @@ block         -> LBRACE item_list RBRACE
 item_list     -> item item_list | eps
 item          -> var_decl SEMI | statement
 var_decl      -> var_type ID init_opt
-init_opt      -> ASSIGN expr | eps
+init_opt      -> LAGADO expr | eps
 statement     -> block | if_stmt | while_stmt | for_stmt | return_stmt | break_stmt | continue_stmt | printf_stmt | simple_stmt SEMI
 simple_stmt   -> ID simple_tail
 simple_tail   -> assign_op expr | INC | DEC | LPAREN args RPAREN
-assign_op     -> ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
+assign_op     -> LAGADO | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
 if_stmt       -> AGAR LPAREN expr RPAREN statement else_part
 else_part     -> MAGAR statement | eps
 while_stmt    -> JABTAK LPAREN expr RPAREN statement
-for_stmt      -> FOR LPAREN for_init SEMI for_cond SEMI for_update RPAREN statement
+for_stmt      -> KELIYE LPAREN for_init SEMI for_cond SEMI for_update RPAREN statement
 for_init      -> var_decl | simple_stmt | eps
 for_cond      -> expr | eps
 for_update    -> simple_stmt | eps
-return_stmt   -> RETURN return_val SEMI
+return_stmt   -> WAPSI return_val SEMI
 return_val    -> expr | eps
-break_stmt    -> BREAK SEMI
-continue_stmt -> CONTINUE SEMI
+break_stmt    -> TORO SEMI
+continue_stmt -> LAGERHO SEMI
 printf_stmt   -> PRINTF LPAREN STRING_LIT print_args RPAREN SEMI
 print_args    -> COMMA expr print_args | eps
 args          -> expr expr_tail | eps
