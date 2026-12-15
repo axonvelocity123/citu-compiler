@@ -1,8 +1,6 @@
-#include <stdio.h>
-
 // loops.citu : jabtak, for, agar and magar
 
-int main()
+int kaam main()
 {
     int i = 1;
     int sum = 0;

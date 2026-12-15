@@ -1,6 +1,6 @@
 program       -> function_list
 function_list -> function function_list | eps
-function      -> type ID LPAREN params RPAREN block
+function      -> type KAAM ID LPAREN params RPAREN block
 type          -> INT | FLOAT | VOID
 var_type      -> INT | FLOAT
 params        -> VOID | param param_tail | eps

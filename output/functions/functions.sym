@@ -4,34 +4,34 @@
 SCOPE	0	-	global
 SCOPE	1	0	add
 SCOPE	2	0	factorial
-SCOPE	3	2	block@13
+SCOPE	3	2	block@11
 SCOPE	4	0	gcd
-SCOPE	5	4	block@22
+SCOPE	5	4	block@20
 SCOPE	6	0	fib
 SCOPE	7	0	average
 SCOPE	8	0	table
-SCOPE	9	8	for@44
-SCOPE	10	9	block@45
+SCOPE	9	8	for@42
+SCOPE	10	9	block@43
 SCOPE	11	0	main
-SCOPE	12	11	for@58
-SCOPE	13	12	block@59
-SYMBOL	1	0	add	func	int	5	int,int
-SYMBOL	2	0	factorial	func	int	10	int
-SYMBOL	3	0	gcd	func	int	19	int,int
-SYMBOL	4	0	fib	func	int	30	int
-SYMBOL	5	0	average	func	float	37	int,int,int
-SYMBOL	6	0	table	func	void	42	int
-SYMBOL	7	0	main	func	int	50	-
-SYMBOL	8	1	a	param	int	5	-
-SYMBOL	9	1	b	param	int	5	-
-SYMBOL	10	2	n	param	int	10	-
-SYMBOL	11	4	a	param	int	19	-
-SYMBOL	12	4	b	param	int	19	-
-SYMBOL	13	5	r	var	int	23	-
-SYMBOL	14	6	n	param	int	30	-
-SYMBOL	15	7	a	param	int	37	-
-SYMBOL	16	7	b	param	int	37	-
-SYMBOL	17	7	c	param	int	37	-
-SYMBOL	18	8	n	param	int	42	-
-SYMBOL	19	9	i	var	int	44	-
-SYMBOL	20	12	k	var	int	58	-
+SCOPE	12	11	for@56
+SCOPE	13	12	block@57
+SYMBOL	1	0	add	func	int	3	int,int
+SYMBOL	2	0	factorial	func	int	8	int
+SYMBOL	3	0	gcd	func	int	17	int,int
+SYMBOL	4	0	fib	func	int	28	int
+SYMBOL	5	0	average	func	float	35	int,int,int
+SYMBOL	6	0	table	func	void	40	int
+SYMBOL	7	0	main	func	int	48	-
+SYMBOL	8	1	a	param	int	3	-
+SYMBOL	9	1	b	param	int	3	-
+SYMBOL	10	2	n	param	int	8	-
+SYMBOL	11	4	a	param	int	17	-
+SYMBOL	12	4	b	param	int	17	-
+SYMBOL	13	5	r	var	int	21	-
+SYMBOL	14	6	n	param	int	28	-
+SYMBOL	15	7	a	param	int	35	-
+SYMBOL	16	7	b	param	int	35	-
+SYMBOL	17	7	c	param	int	35	-
+SYMBOL	18	8	n	param	int	40	-
+SYMBOL	19	9	i	var	int	42	-
+SYMBOL	20	12	k	var	int	56	-

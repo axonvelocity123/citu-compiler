@@ -1,8 +1,6 @@
-#include <stdio.h>
-
 // basics.citu : variables, arithmetic, conversions and printf
 
-int main()
+int kaam main()
 {
     int a = 17;
     int b = 5;

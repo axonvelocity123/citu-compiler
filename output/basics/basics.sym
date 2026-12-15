@@ -3,15 +3,15 @@
 # SYMBOL	id	scope	name	kind	type	line	params
 SCOPE	0	-	global
 SCOPE	1	0	main
-SCOPE	2	1	block@47
-SYMBOL	1	0	main	func	int	5	-
-SYMBOL	2	1	a	var	int	7	-
-SYMBOL	3	1	b	var	int	8	-
-SYMBOL	4	1	rate	var	float	9	-
-SYMBOL	5	1	total	var	int	10	-
-SYMBOL	6	1	price	var	float	22	-
-SYMBOL	7	1	whole	var	int	26	-
-SYMBOL	8	1	neg	var	int	29	-
-SYMBOL	9	1	x	var	int	46	-
-SYMBOL	10	2	x	var	int	48	-
-SYMBOL	11	1	seconds	var	int	53	-
+SCOPE	2	1	block@45
+SYMBOL	1	0	main	func	int	3	-
+SYMBOL	2	1	a	var	int	5	-
+SYMBOL	3	1	b	var	int	6	-
+SYMBOL	4	1	rate	var	float	7	-
+SYMBOL	5	1	total	var	int	8	-
+SYMBOL	6	1	price	var	float	20	-
+SYMBOL	7	1	whole	var	int	24	-
+SYMBOL	8	1	neg	var	int	27	-
+SYMBOL	9	1	x	var	int	44	-
+SYMBOL	10	2	x	var	int	46	-
+SYMBOL	11	1	seconds	var	int	51	-

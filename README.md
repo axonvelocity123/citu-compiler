@@ -1,6 +1,6 @@
 # Citu compiler
 
-Citu is the C language with Urdu keywords: `agar` is if, `magar` is else and `jabtak` is while. Everything else (int, float, void, for, return, break, continue, printf, braces, operators) is the same as C. This is a compiler for it written in Python 3. It needs nothing besides Python.
+Citu is the C language with Urdu keywords: `agar` is if, `magar` is else, `jabtak` is while, and a function is written with the word `kaam` after its return type, like `int kaam add(int a, int b)`. Everything else (int, float, void, for, return, break, continue, printf, braces, operators) is the same as C. This is a compiler for it written in C. It needs only gcc and make.
 
 The stages and the file each one writes:
 
@@ -10,26 +10,35 @@ The stages and the file each one writes:
       -> code generator 2 (-O) -> program.opt.tac
       -> virtual machine -> output
 
+## Build
+
+    make
+
+This makes the compiler `citu` and the grammar checker `tools/ll1_check`.
+
 ## Usage
 
-    python main.py exec examples/functions.citu            compile and run
-    python main.py exec examples/functions.citu -O         same, with code generator 2
-    python main.py build examples/functions.citu -o out    compile only, files go to out/
-    python main.py lex   examples/functions.citu -o out    run one stage at a time
-    python main.py parse out/functions.tok -o out
-    python main.py check out/functions.ast -o out
-    python main.py gen   out/functions.sast -o out         add -O for code generator 2
-    python main.py run   out/functions.tac
+    ./citu exec examples/functions.citu            compile and run
+    ./citu exec examples/functions.citu -O         same, with code generator 2
+    ./citu build examples/functions.citu -o out    compile only, files go to out/
+    ./citu lex   examples/functions.citu -o out    run one stage at a time
+    ./citu parse out/functions.tok -o out
+    ./citu check out/functions.ast -o out
+    ./citu gen   out/functions.sast -o out         add -O for code generator 2
+    ./citu run   out/functions.tac
 
 ## Tests
 
-    python -m unittest discover -s tests
-    python tools/ll1_check.py
+    make check
+    ./tools/ll1_check
 
-The tests also compile the three examples with gcc (keywords changed back to if, else, while) and compare the output, if gcc is installed.
+The tests compile the three examples with and without -O and compare the output with the expected files. They also compile the examples with gcc (keywords changed back to if, else, while, and the include line added) and compare the output, if gcc is installed.
 
 ## Contents
 
+- `src/` the compiler, one file for each stage (`lexer.c`, `parser.c`, `semantic.c`, `codegen.c`, `vm.c`) and `citu.h` with the shared structures
 - `examples/` three sample programs with their expected output
 - `output/` the intermediate files made from those programs
+- `tests/` the test script
+- `tools/` the grammar (`grammar.txt`) and the LL(1) checker
 - `doc/` the full documentation (examples, grammar, data structures, file formats)

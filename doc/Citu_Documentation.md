@@ -14,81 +14,96 @@ Date: December 2026
 
 ## About the language and the compiler
 
-Citu is the C language with the keywords written in Urdu. The three control keywords are changed and everything else is C:
+Citu is the C language with the keywords written in Urdu. Three control keywords are changed, one new keyword marks a function, and everything else is C:
 
 | C | Citu |
 |---|---|
 | if | agar |
 | else | magar |
 | while | jabtak |
+| (nothing, a function has no keyword) | kaam |
 
-So an else-if chain is written `magar agar`. The words `if`, `else` and `while` are not keywords in Citu. The other keywords (`int`, `float`, `void`, `for`, `return`, `break`, `continue`, `printf`) are the same as in C. Citu is a subset of C. The list of what is left out is at the end of section 2.5.
+So an else-if chain is written `magar agar`, and a function is written with `kaam` between its return type and its name, for example `int kaam add(int a, int b)`. The words `if`, `else` and `while` are not keywords in Citu. The other keywords (`int`, `float`, `void`, `for`, `return`, `break`, `continue`, `printf`) are the same as in C. Citu is a subset of C. The list of what is left out is at the end of section 2.5.
 
-The compiler is written in Python 3 and has no outside libraries. It is split into stages, and every stage reads the file made by the stage before it and writes its own file, so each stage can be run and checked on its own.
+A Citu program has no `#include` line and no header. `printf` is part of the language itself.
 
-| Phase | Stage | Module | Reads | Writes |
+The compiler is written in C (C11) and needs only gcc and make, no outside libraries. It is split into stages, and every stage reads the file made by the stage before it and writes its own file, so each stage can be run and checked on its own.
+
+| Phase | Stage | Source file | Reads | Writes |
 |---|---|---|---|---|
-| 2 | Lexer | citu/lexer.py | program.citu | program.tok |
-| 2 | Parser | citu/parser.py | program.tok | program.ast |
-| 3 | Semantic analyzer | citu/semantic.py | program.ast | program.sast and program.sym |
-| 4 part 1 | Code generator 1 (direct translation) | citu/codegen.py | program.sast | program.tac |
-| 4 part 2 | Code generator 2 (slightly optimized) | citu/codegen.py with -O | program.sast | program.opt.tac |
-| | Virtual machine (runs the code) | citu/vm.py | program.tac or program.opt.tac | output on the screen |
+| 2 | Lexer | src/lexer.c | program.citu | program.tok |
+| 2 | Parser | src/parser.c | program.tok | program.ast |
+| 3 | Semantic analyzer | src/semantic.c | program.ast | program.sast and program.sym |
+| 4 part 1 | Code generator 1 (direct translation) | src/codegen.c | program.sast | program.tac |
+| 4 part 2 | Code generator 2 (slightly optimized) | src/codegen.c with -O | program.sast | program.opt.tac |
+| | Virtual machine (runs the code) | src/vm.c | program.tac or program.opt.tac | output on the screen |
 
-The virtual machine is there so that the generated code can be executed and checked. For all three examples the output of the compiler was compared with the output of gcc, after replacing agar, magar and jabtak by if, else and while in the source. The outputs are identical, for both code generators.
+The virtual machine is there so that the generated code can be executed and checked. For all three examples the output of the compiler was compared with the output of gcc, after replacing agar, magar and jabtak by if, else and while, removing the word kaam, and adding `#include <stdio.h>` at the top. The outputs are identical, for both code generators.
 
-Running it (from the folder that contains main.py):
+Building and running it (from the folder that contains the Makefile):
 
 ```
-python main.py lex examples/basics.citu -o build
-python main.py parse build/basics.tok -o build
-python main.py check build/basics.ast -o build
-python main.py gen build/basics.sast -o build         (code generator 1, writes basics.tac)
-python main.py gen build/basics.sast -O -o build      (code generator 2, writes basics.opt.tac)
-python main.py run build/basics.tac
-python main.py build examples/basics.citu -o build    (lexer, parser, semantic analyzer, code generator 1)
-python main.py exec examples/basics.citu -o build     (build and then run)
-python main.py exec examples/basics.citu -O -o build  (same, with code generator 2)
+# build the program called citu
+make
+
+# run the stages one at a time
+./citu lex examples/basics.citu -o build
+./citu parse build/basics.tok -o build
+./citu check build/basics.ast -o build
+
+# code generator 1 writes basics.tac, code generator 2 (-O) writes basics.opt.tac
+./citu gen build/basics.sast -o build
+./citu gen build/basics.sast -O -o build
+
+# run the generated code
+./citu run build/basics.tac
+
+# lexer, parser, semantic analyzer and code generator 1 in one go
+./citu build examples/basics.citu -o build
+
+# build and then run (add -O for code generator 2)
+./citu exec examples/basics.citu -o build
+./citu exec examples/basics.citu -O -o build
 ```
 
 Folder layout of the repository:
 
 ```
 citu-compiler/
-  main.py              command line driver
-  citu/
-    tokens.py          token types, keyword table, Token class
-    lexer.py           lexical analyzer, token file reader and writer
-    parser.py          recursive descent parser, builds the AST
-    ast_nodes.py       Node class, AST file reader and writer
-    symbols.py         Symbol, Scope and SymbolTable
-    semantic.py        semantic analyzer (scopes, types, conversions)
-    codegen.py         three address code generators 1 and 2
-    vm.py              interpreter for the three address code
-    errors.py          CituError
-  examples/            the three example programs and their expected output
-  output/              intermediate files made from the three examples
-  tests/test_citu.py   unit tests (includes the comparison with gcc)
-  tools/               grammar.txt and ll1_check.py
-  doc/                 this document
+  Makefile            builds citu and tools/ll1_check
+  src/
+    citu.h            shared structures and function declarations
+    main.c            command line driver
+    common.c          strings, files, error list, number printing
+    tokens.c          token table, token file reader and writer
+    lexer.c           lexical analyzer
+    parser.c          recursive descent parser, builds the AST
+    ast.c             Node helpers, AST file reader and writer
+    symbols.c         symbol table (scopes, declare, lookup), .sym writer
+    semantic.c        semantic analyzer (scopes, types, conversions)
+    codegen.c         three address code generators 1 and 2
+    vm.c              interpreter for the three address code
+  examples/           the three example programs and their expected output
+  output/             intermediate files made from the three examples
+  tests/run_tests.sh  test script (make check), also compares with gcc
+  tools/              grammar.txt and ll1_check.c
+  doc/                this document
 ```
 
 ---
 
 ## 1. Example Programs
 
-The three programs below are in the examples folder. Each one was compiled and run with the compiler, and the output shown under it is what the program really printed. The same output is printed by gcc when the keywords are changed back to C.
+The three programs below are in the examples folder. Each one was compiled and run with the compiler, and the output shown under it is what the program really printed. The same output is printed by gcc when the keywords are changed back to C and the include line is added.
 
 ### 1.1 basics.citu
 
 This program shows variables, arithmetic, the two number types, conversions between them, comparisons, logical operators, the short forms of assignment, printf and block scope.
 
 ```
-#include <stdio.h>
-
 // basics.citu : variables, arithmetic, conversions and printf
 
-int main()
+int kaam main()
 {
     int a = 17;
     int b = 5;
@@ -183,11 +198,9 @@ Features shown:
 This program shows the `jabtak` loop, the `for` loop, `agar` and `magar` decisions, an else-if chain, `break`, `continue` and nested loops.
 
 ```
-#include <stdio.h>
-
 // loops.citu : jabtak, for, agar and magar
 
-int main()
+int kaam main()
 {
     int i = 1;
     int sum = 0;
@@ -292,16 +305,14 @@ Features shown:
 This program shows functions with parameters, return values, recursion and a function that returns nothing.
 
 ```
-#include <stdio.h>
-
 // functions.citu : functions, parameters, return values and recursion
 
-int add(int a, int b)
+int kaam add(int a, int b)
 {
     return a + b;
 }
 
-int factorial(int n)
+int kaam factorial(int n)
 {
     agar (n <= 1)
     {
@@ -310,7 +321,7 @@ int factorial(int n)
     return n * factorial(n - 1);
 }
 
-int gcd(int a, int b)
+int kaam gcd(int a, int b)
 {
     jabtak (b != 0)
     {
@@ -321,19 +332,19 @@ int gcd(int a, int b)
     return a;
 }
 
-int fib(int n)
+int kaam fib(int n)
 {
     agar (n < 2)
         return n;
     return fib(n - 1) + fib(n - 2);
 }
 
-float average(int a, int b, int c)
+float kaam average(int a, int b, int c)
 {
     return (a + b + c) / 3.0;
 }
 
-void table(int n)
+void kaam table(int n)
 {
     for (int i = 1; i <= 5; i++)
     {
@@ -341,7 +352,7 @@ void table(int n)
     }
 }
 
-int main()
+int kaam main()
 {
     printf("add(4, 9) = %d\n", add(4, 9));
     printf("5! = %d\n", factorial(5));
@@ -386,7 +397,7 @@ fib(9) = 34
 
 Features shown:
 
-- A function is written like in C: return type, name, parameters in brackets, then a block. The return type is `int`, `float` or `void`.
+- A function is written like in C, with the word `kaam` between the return type and the name: return type, `kaam`, name, parameters in brackets, then a block. The return type is `int`, `float` or `void`.
 - `return` gives back a value. In a `void` function it is used without a value, or left out.
 - `factorial` and `fib` call themselves, so recursion works.
 - `average` returns a float even though its parameters are int, because `/ 3.0` makes the result a float.
@@ -401,7 +412,7 @@ Features shown:
 
 The source file is plain text. The lexer reads it from left to right and groups the characters into tokens.
 
-Whitespace (space, tab, carriage return, new line) separates tokens and is otherwise ignored. There are two kinds of comment: `//` to the end of the line, and `/* ... */` which can go over several lines (an unclosed `/*` is an error). A line that starts a preprocessor directive with `#` (for example `#include <stdio.h>`) is skipped to the end of the line. Citu is case sensitive.
+Whitespace (space, tab, carriage return, new line) separates tokens and is otherwise ignored. There are two kinds of comment: `//` to the end of the line, and `/* ... */` which can go over several lines (an unclosed `/*` is an error). Citu has no preprocessor, so the character `#` is not allowed and a line such as `#include <stdio.h>` is a lexical error. Citu is case sensitive.
 
 Basic character classes:
 
@@ -420,15 +431,16 @@ STRING_LIT = '"' { character | escape } '"'
 escape     = "\n" | "\t" | "\"" | "\\"
 ```
 
-A string cannot continue onto a second line and cannot contain a real tab character (use `\t`). A number cannot be followed directly by a letter, so `12abc` is a lexical error. A decimal number needs digits on both sides of the dot, so `5.` and `.5` are not valid. A negative number is the minus operator followed by a number.
+A string cannot continue onto a second line and cannot contain a real tab character (use `\t`). A number cannot be followed directly by a letter, so `12abc` is a lexical error. A whole number that does not fit in 64 bits is also a lexical error. A decimal number needs digits on both sides of the dot, so `5.` and `.5` are not valid. A negative number is the minus operator followed by a number.
 
-Keywords (11):
+Keywords (12):
 
 | Keyword | Token type | Same as in C |
 |---|---|---|
 | int | INT | int |
 | float | FLOAT | float |
 | void | VOID | void |
+| kaam | KAAM | (nothing, it is written between the return type and the function name) |
 | agar | AGAR | if |
 | magar | MAGAR | else |
 | jabtak | JABTAK | while |
@@ -466,7 +478,7 @@ In this notation `{ x }` means zero or more times, `[ x ]` means optional, `|` m
 ```
 program      = { function } ;
 
-function     = type ID "(" [ "void" | param { "," param } ] ")" block ;
+function     = type "kaam" ID "(" [ "void" | param { "," param } ] ")" block ;
 type         = "int" | "float" | "void" ;
 var_type     = "int" | "float" ;
 param        = var_type ID ;
@@ -507,6 +519,7 @@ args         = expr { "," expr } ;
 Notes on the rules:
 
 - The start symbol is `program`. A program is a list of functions and there are no global variables.
+- A function header is the return type, then `kaam`, then the name. `kaam` is the Urdu word for work or task. Leaving it out is a syntax error.
 - A declaration (`var_decl`) is not a statement. It can appear in a block and in the first part of `for`, but it cannot be the single statement after `agar`, `magar`, `jabtak` or `for`. This is the same as in C.
 - Assignment is a statement and not an expression. So `a = b = 1;` and `agar (x = 1)` are not valid.
 - A statement that starts with an ID is an assignment, an increment or a function call. The parser looks at the next token to decide.
@@ -538,7 +551,7 @@ The parser is a recursive descent parser, so the grammar should be LL(1). The EB
 ```
 program       -> function_list
 function_list -> function function_list | eps
-function      -> type ID LPAREN params RPAREN block
+function      -> type KAAM ID LPAREN params RPAREN block
 type          -> INT | FLOAT | VOID
 var_type      -> INT | FLOAT
 params        -> VOID | param param_tail | eps
@@ -589,7 +602,7 @@ primary       -> INT_LIT | FLOAT_LIT | ID call_opt | LPAREN expr RPAREN
 call_opt      -> LPAREN args RPAREN | eps
 ```
 
-The script tools/ll1_check.py reads this file, computes FIRST and FOLLOW for every non-terminal, builds the parsing table and reports conflicts. It finds exactly one conflict:
+The program tools/ll1_check.c (made by `make`) reads this file, computes FIRST and FOLLOW for every non-terminal, builds the parsing table and reports conflicts. It finds exactly one conflict:
 
 ```
 else_part on MAGAR: MAGAR statement  |  eps
@@ -647,7 +660,7 @@ Functions:
 
 - The number of arguments must match the number of parameters, and each argument is converted to the parameter type.
 - A `void` function cannot return a value and its call cannot be used inside an expression. A function with a return type must use `return` with a value.
-- The program must contain `int main()`. Execution starts there.
+- The program must contain `int kaam main()`. Execution starts there.
 
 printf:
 
@@ -659,11 +672,12 @@ Run time behaviour:
 - A variable declared without a starting value is set to 0 (or 0.0) every time the declaration is executed. In C its value would be undefined.
 - Division and remainder of int values cut towards zero (-7 / 2 is -3 and -7 % 2 is -1), like in C. Division by zero stops the program with a run time error.
 - `&&` and `||` stop as soon as the answer is known, so the right side is not evaluated when the left side decides the result (like in C).
-- int values have no size limit, so there is no overflow.
+- An int is a 64 bit signed number and a float is a double precision number, as in C on a 64 bit machine.
 
 What is left out of C:
 
 - types other than int, float and void (no char, double, long, unsigned), arrays, pointers, structures and global variables,
+- the preprocessor (`#include`, `#define`),
 - `switch`, `do while`, `goto`, the `?:` operator and the comma operator,
 - assignment inside an expression, and `++` or `--` inside an expression (they are statements),
 - prototypes (not needed), and printf conversions other than `%d` and `%f`.
@@ -672,65 +686,145 @@ What is left out of C:
 
 ## 3. Data Structures
 
+All the structures are defined in C. The shared ones are in src/citu.h, and the ones that only one stage uses are in that stage's file. The parts of the source shown below are copied straight from those files. Arrays that grow (token list, node lists, line lists) are plain pointer, count and capacity triples. A small macro, `VEC_PUSH`, doubles the capacity with `realloc` when the array is full.
+
 ### 3.1 Token and the token list
 
-The lexer (citu/lexer.py, class `Lexer`) turns the source text into a list of `Token` objects (class in citu/tokens.py). The token list is a normal Python list in the same order as the source and always ends with one EOF token.
+The lexer (src/lexer.c, function `lex`) turns the source text into a `TokenList`, which is a growable array of `Token` structs. The list is in the same order as the source and always ends with one EOF token.
+
+```
+typedef struct {
+    TokenType type;
+    char *lexeme;
+    int line;
+    int col;
+} Token;
+
+typedef struct {
+    Token *items;
+    int count;
+    int cap;
+} TokenList;
+```
 
 | Field | Meaning |
 |---|---|
-| type | token type name, for example `ID`, `INT_LIT`, `AGAR`, `PLUS`, `EOF` |
-| lexeme | the exact text from the source (an empty string for EOF) |
+| type | the token type, an enum value such as `T_ID`, `T_INT_LIT`, `T_AGAR`, `T_PLUS` or `T_EOF` |
+| lexeme | the exact text from the source, as a string (an empty string for EOF) |
 | line | line number, starting at 1 |
-| col | column number, starting at 1 |
+| col | column number, starting at 1 (a UTF-8 character counts as one column) |
 
-The keyword table `KEYWORDS` is a dictionary from keyword text to token type. After the lexer reads a word it looks it up in this table, and if it is not there the token is an `ID`. Two more dictionaries, `SYMBOLS` and `DOUBLE_SYMBOLS`, map the one and two character operators to their token types. The lexer collects lexical errors in a list and keeps going, so one run can report several of them.
+All the token types are listed in one table, `TOKEN_TABLE`, in src/citu.h. Each row holds three things: the enum name (`T_AGAR`), the name that is written in the .tok file (`AGAR`) and the spelling in the source (`agar`, or nothing for ID, the number tokens, STRING_LIT and EOF). The enum, the array of names and the array of spellings are all made from this one table, so they cannot get out of step. The keywords are the rows from `T_INT` to `T_PRINTF`.
 
-The token types are the 11 keyword types (INT, FLOAT, VOID, AGAR, MAGAR, JABTAK, FOR, RETURN, BREAK, CONTINUE, PRINTF), ID, INT_LIT, FLOAT_LIT, STRING_LIT, the operator and delimiter types listed in section 2.1, and EOF.
+After the lexer reads a word it compares it with the spellings of the keyword rows, and if none of them matches the token is a `T_ID`. For operators it first tries the two character spellings (`==`, `<=`, `++` and so on) and then the one character ones, so the longest match wins. The lexer collects its errors in an `ErrorList` (see 3.6) and keeps going, so one run can report several lexical errors.
+
+The token types are the 12 keyword types (INT, FLOAT, VOID, KAAM, AGAR, MAGAR, JABTAK, FOR, RETURN, BREAK, CONTINUE, PRINTF), ID, INT_LIT, FLOAT_LIT, STRING_LIT, the operator and delimiter types listed in section 2.1, and EOF.
 
 ### 3.2 Syntax tree (AST)
 
-The parser (citu/parser.py) is a recursive descent parser with one function for each grammar rule. It builds an abstract syntax tree directly, without making a separate parse tree first. Brackets, braces, semicolons, and the chain rules of the expression grammar (`and_expr`, `add_expr` and so on) do not appear in the tree. Their effect is kept in its shape, for example `a * b + 3` gives a `+` node whose left child is the `*` node. A block keeps its braces as a `Block` node, because it makes a scope.
+The parser (src/parser.c) is a recursive descent parser with one C function for each grammar rule (`function`, `block`, `statement`, `if_stmt`, `expr` and so on). It builds an abstract syntax tree directly, without making a separate parse tree first. Brackets, braces, semicolons, and the chain rules of the expression grammar (`and_expr`, `add_expr` and so on) do not appear in the tree. Their effect is kept in its shape, for example `a * b + 3` gives a `+` node whose left child is the `*` node. A block keeps its braces as a `Block` node, because it makes a scope.
 
-Every tree node is an object of one class, `Node` (citu/ast_nodes.py):
+Every tree node is a `Node` struct. One struct is used for all kinds of node, and the kind decides which members are in use:
 
-| Part | Meaning |
+```
+struct Node {
+    NodeKind kind;
+    int line;
+    int col;
+    char *name;
+    char *text;
+    char *type;
+    long long ival;
+    double fval;
+    int sym;
+    Node *a;
+    Node *b;
+    Node *c;
+    Node *d;
+    Node **list;
+    int count;
+    int cap;
+};
+```
+
+| Member | Meaning |
 |---|---|
-| kind | the node kind, a string such as `Binary` or `While` |
+| kind | the node kind, an enum value such as `K_Binary` or `K_While` |
 | line, col | position in the source (for a binary or unary node this is the position of the operator) |
-| fields | a dictionary with the other values of the node |
+| name | the identifier of a Function, Param, VarDecl, Assign, Var or Call |
+| text | a string whose meaning depends on the kind: a type name, an operator, a format string or the source file name |
+| type | `int`, `float` or `void`, filled in by the semantic analyzer for expressions |
+| ival, fval | the value of an IntLit or a FloatLit |
+| sym | a symbol id, filled in by the semantic analyzer (0 means not set) |
+| a, b, c, d | the child nodes (condition, statements, operands) |
+| list, count, cap | a growable array of child nodes (the functions of a program, parameters, statements of a block, arguments of a call) |
 
-The fields can be read as normal attributes (`node.left`). A field holds a string, a number, `None`, another `Node`, or a list of nodes. This is the full list of node kinds:
+This is the full list of node kinds, with the names of the fields in the .ast file and the member that holds each one:
 
-| Kind | Fields | Meaning |
-|---|---|---|
-| Program | source, functions | whole program, list of Function nodes |
-| Function | name, ret_type, params, body | a function, params is a list of Param, body is a Block |
-| Param | name, var_type | one parameter |
-| Block | body | list of declarations and statements between the braces |
-| VarDecl | var_type, name, init | declaration, init is an expression or None |
-| Assign | name, value | `name = value;` (also made from `+=`, `++` and so on) |
-| Printf | format, args | the format string (escapes already decoded) and the list of expressions |
-| If | cond, then, orelse | then and orelse are statements, orelse can be None |
-| While | cond, body | body is a statement |
-| For | init, cond, update, body | init is a VarDecl, an Assign, an ExprStmt or None, cond is an expression or None, update is a statement or None |
-| Break, Continue | none | the two jump statements |
-| Return | value | expression or None |
-| ExprStmt | expr | a Call used as a statement |
-| Binary | op, left, right | op is `+ - * / % == != < <= > >= && \|\|` |
-| Unary | op, operand | op is `-` or `!` |
-| IntLit | value | whole number constant |
-| FloatLit | value | decimal constant |
-| Var | name | use of a variable |
-| Call | name, args | function call |
-| Cast | to, expr | conversion to `int` or `float`, added by the semantic analyzer |
+| Kind | Fields in the file | Held in | Meaning |
+|---|---|---|---|
+| Program | source, functions | text, list | whole program, list of Function nodes |
+| Function | name, ret_type, params, body | name, text, list, a | a function, params is a list of Param, body is a Block |
+| Param | name, var_type | name, text | one parameter |
+| Block | body | list | declarations and statements between the braces |
+| VarDecl | var_type, name, init | text, name, a | declaration, init is an expression or null |
+| Assign | name, value | name, a | `name = value;` (also made from `+=`, `++` and so on) |
+| Printf | format, args | text, list | the format string (escapes already decoded) and the list of expressions |
+| If | cond, then, orelse | a, b, c | then and orelse are statements, orelse can be null |
+| While | cond, body | a, b | body is a statement |
+| For | init, cond, update, body | a, b, c, d | init is a VarDecl, an Assign, an ExprStmt or null, cond is an expression or null, update is a statement or null |
+| Break, Continue | none | | the two jump statements |
+| Return | value | a | expression or null |
+| ExprStmt | expr | a | a Call used as a statement |
+| Binary | op, left, right | text, a, b | op is `+ - * / % == != < <= > >= && \|\|` |
+| Unary | op, operand | text, a | op is `-` or `!` |
+| IntLit | value | ival | whole number constant |
+| FloatLit | value | fval | decimal constant |
+| Var | name | name | use of a variable |
+| Call | name, args | name, list | function call |
+| Cast | to, expr | text, a | conversion to `int` or `float`, added by the semantic analyzer |
 
-The semantic analyzer changes the same tree. It adds the field `type` to every expression node (int, float or void), and the field `sym` (a symbol id, see 3.3) to Function, Param, VarDecl, Assign, Var and Call nodes. Where a value has to change type it wraps the expression in a `Cast` node.
+The semantic analyzer changes the same tree. It fills in `type` for every expression node, and `sym` (a symbol id, see 3.3) for Function, Param, VarDecl, Assign, Var and Call nodes. Where a value has to change type it wraps the expression in a `Cast` node.
 
 The tree for `return a + b;` inside `add` is shown in section 4.2.
 
 ### 3.3 Symbol table
 
-The symbol table (citu/symbols.py) is made of three classes.
+The symbol table (src/symbols.c) is made of three structs:
+
+```
+typedef struct {
+    int id;
+    char *name;
+    const char *kind;
+    const char *type;
+    int scope_id;
+    int line;
+    char **params;
+    int nparams;
+} Symbol;
+
+typedef struct {
+    int id;
+    int parent_id;
+    char *owner;
+    Symbol **syms;
+    int count;
+    int cap;
+} Scope;
+
+typedef struct {
+    Scope **scopes;
+    int nscopes;
+    int cscopes;
+    Symbol **all;
+    int nall;
+    int call;
+    Scope **stack;
+    int depth;
+    int cstack;
+} SymbolTable;
+```
 
 `Symbol` stores one declared name:
 
@@ -742,25 +836,40 @@ The symbol table (citu/symbols.py) is made of three classes.
 | type | the variable type, or the return type for a function |
 | scope_id | id of the scope the name was declared in |
 | line | line of the declaration |
-| params | for a function, the list of parameter types, otherwise None |
+| params, nparams | for a function, the parameter types, otherwise empty |
 
-`Scope` stores the names of one region of the program: its id, the id of its parent scope, an owner label (`global`, a function name, `block@<line>` or `for@<line>`), and a dictionary from name to `Symbol`.
+`Scope` stores the names of one region of the program: its id, the id of its parent scope (-1 for the global scope), an owner label (`global`, a function name, `block@<line>` or `for@<line>`), and an array of pointers to its `Symbol` structs.
 
 `SymbolTable` keeps all of them:
 
-- `scopes`: list of every scope that was created (the index is the scope id, 0 is the global scope).
-- `all_symbols`: list of every symbol (index is id minus 1).
-- `stack`: the scopes that are open right now, innermost last.
+- `scopes`: every scope that was created (the index is the scope id, 0 is the global scope).
+- `all`: every symbol (index is id minus 1).
+- `stack`: the scopes that are open right now, innermost last. `depth` is how many are open.
 
-The operations are `enter(owner)` to open a new scope, `exit()` to close it, `declare(...)` to add a name to the current scope (it refuses if the name is already there and returns the old symbol so the error message can say where), and `lookup(name)` which searches the open scopes from the innermost outwards and returns the first match. This is how an inner variable hides an outer one with the same name.
+The operations are `table_enter(owner)` to open a new scope, `table_exit()` to close it, `table_declare(...)` to add a name to the current scope (it refuses if the name is already there and hands back the old symbol, so the error message can say where it was declared), and `table_lookup(name)`, which searches the open scopes from the innermost outwards and returns the first match. This is how an inner variable hides an outer one with the same name. The names inside one scope are searched with a plain loop, which is fast enough for programs of this size.
 
-For `basics.citu` the global scope holds `main`, the function scope holds a, b, rate, total, price, whole, neg, x and seconds, and the inner block holds its own x. While the inner block is open, `lookup("x")` finds the inner one (symbol 10). After the block closes it finds the outer one (symbol 9). The table is saved in the `.sym` file (see 4.4).
+For `basics.citu` the global scope holds `main`, the function scope holds a, b, rate, total, price, whole, neg, x and seconds, and the inner block holds its own x. While the inner block is open, `table_lookup("x")` finds the inner one (symbol 10). After the block closes it finds the outer one (symbol 9). The table is saved in the `.sym` file (see 4.4).
 
 ### 3.4 Three address code
 
-The code generators (citu/codegen.py, class `CodeGen`) produce the intermediate code as a list of strings, one instruction per string. They keep two counters: one for temporary names (`t1`, `t2`, ..., which restarts for every function) and one for labels (`L1`, `L2`, ..., which runs through the whole program). Variables are written as the source name plus the symbol id (`sum_7`), so two variables with the same name in different scopes never clash. A stack of the open loops (continue label and break label) is used for `break` and `continue`. The instruction forms are given in section 4.5.
+The code generators (src/codegen.c, function `generate`) produce the intermediate code as an array of strings, one instruction per string. They keep two counters: one for temporary names (`t1`, `t2`, ..., which restarts for every function) and one for labels (`L1`, `L2`, ..., which runs through the whole program). Variables are written as the source name plus the symbol id (`sum_7`), so two variables with the same name in different scopes never clash. A stack of `Loop` structs (the continue label and the break label of each open loop) is used for `break` and `continue`. The instruction forms are given in section 4.5.
 
-Code generator 1 is a direct translation: every tree node is turned into instructions in the obvious way, and every expression result goes into a new temporary. Code generator 2 is the same class with `optimize` switched on. It does three small things:
+```
+typedef struct {
+    int is_float;
+    long long i;
+    double f;
+} Val;
+
+typedef struct {
+    char *cont;
+    char *brk;
+} Loop;
+```
+
+`Val` is a number that is either an int or a float. It is only used by the constant folding of code generator 2.
+
+Code generator 1 is a direct translation: every tree node is turned into instructions in the obvious way, and every expression result goes into a new temporary. Code generator 2 is the same code with a flag (`optimize`) switched on. It does three small things:
 
 1. Constant folding: an expression that only has constants (`60 * 60 * 24`) is calculated by the compiler and written as one constant.
 2. Direct destination: the result of an expression that is assigned to a variable is written straight into the variable, without a temporary and a copy.
@@ -768,17 +877,80 @@ Code generator 1 is a direct translation: every tree node is turned into instruc
 
 ### 3.5 Structures of the virtual machine
 
-The interpreter (citu/vm.py) reads the `.tac` file into these structures:
+The interpreter (src/vm.c) reads the `.tac` file and turns every line into an `Inst` struct before it runs anything:
 
-- `Function`: name, list of parameter names, `code` (a list of instruction tuples) and `labels` (a dictionary from label name to the index of the instruction after it).
-- The functions are kept in a dictionary from name to `Function`.
-- A frame is a dictionary from variable or temporary name to value. Each call of a function makes a new frame, so recursion works.
-- `pending`: the list of arguments collected by `param` instructions until the next `call` or `printf`.
+```
+typedef struct {
+    int is_const;
+    int slot;
+    Value k;
+} Operand;
+
+typedef struct {
+    Op op;
+    int sub;
+    int as_float;
+    Operand a;
+    Operand b;
+    int dest;
+    int has_dest;
+    int has_value;
+    char *label;
+    int target;
+    char *name;
+    int callee;
+    int count;
+    char *fmt;
+} Inst;
+
+typedef struct {
+    char *name;
+    int index;
+} Label;
+
+typedef struct {
+    char *name;
+    int nparams;
+    char **slots;
+    int nslots;
+    int cslots;
+    Inst *code;
+    int ncode;
+    int ccode;
+    Label *labels;
+    int nlabels;
+    int clabels;
+} Func;
+```
+
+- `Value` holds an int or a float, with a flag that says which one.
+- `Operand` is either a constant (`is_const`, with the value in `k`) or the number of a slot in the frame.
+- `Inst` is one decoded instruction. `op` is the kind (copy, binary, unary, goto, iffalse, iftrue, param, call, return or printf), `sub` is the exact operation (for example add or less than), `a` and `b` are the operands, `dest` is the slot that gets the result, `target` is the instruction index a jump goes to, `callee` is the index of the called function, and `fmt` is the format text of a printf.
+- `Func` is one function: its name, the number of parameters, the names of its slots, its instructions and its labels. When the function is loaded every variable and temporary name gets a slot number (the parameters come first), so at run time a name never has to be searched for. A label is stored with the index of the instruction after it, and jumps are changed to use that index when the `endfunc` line is reached.
+- The functions are kept in an array. A call makes a new frame, which is an array of `Value` with one entry for each slot, so recursion works.
+- `pending` is the list of arguments collected by `param` instructions until the next `call` or `printf`.
 - Two counters, one for executed instructions (the limit is 5,000,000, to stop endless loops) and one for call depth (the limit is 400).
 
 ### 3.6 Errors
 
-All stages report problems with the same exception class, `CituError` (citu/errors.py). It has a stage name (`lexical`, `syntax`, `semantic` or `runtime`), a message, and the line and column. The lexer and the semantic analyzer collect many errors and print them all. The parser stops at the first syntax error. An error is printed as:
+All the stages report problems with the same struct, `Error`, and keep them in an `ErrorList`:
+
+```
+typedef struct {
+    const char *stage;
+    char *message;
+    int line;
+    int col;
+} Error;
+
+typedef struct {
+    Error *items;
+    int count;
+    int cap;
+} ErrorList;
+```
+
+`stage` is `lexical`, `syntax`, `semantic` or `runtime`. The lexer and the semantic analyzer collect many errors in a list and print them all. The parser stops at the first syntax error: it jumps out of its nested function calls with `longjmp` and returns the one error. The virtual machine does the same for a run time error. An error is printed as:
 
 ```
 file.citu:4:5: syntax error: expected ';' but found 'x'
@@ -819,7 +991,7 @@ line <TAB> col <TAB> type <TAB> lexeme
 
 - Lines that start with `#` are header comments. The first says `# citu tokens v1`, then the field names, then `# source: <path of the .citu file>`.
 - The lexeme is the exact source text. A string keeps its quotes and its escape sequences as they were typed.
-- Comments and `#include` lines are not in the file. Tokens are in source order. The last line is the EOF token, which has an empty lexeme.
+- Comments are not in the file. Tokens are in source order. The last line is the EOF token, which has an empty lexeme.
 
 Start of basics.tok:
 
@@ -827,25 +999,25 @@ Start of basics.tok:
 # citu tokens v1
 # line	col	type	lexeme
 # source: examples/basics.citu
-5	1	INT	int
-5	5	ID	main
-5	9	LPAREN	(
-5	10	RPAREN	)
-6	1	LBRACE	{
-7	5	INT	int
-7	9	ID	a
-7	11	ASSIGN	=
-7	13	INT_LIT	17
-7	15	SEMI	;
-8	5	INT	int
-8	9	ID	b
-8	11	ASSIGN	=
-8	13	INT_LIT	5
-8	14	SEMI	;
-9	5	FLOAT	float
-9	11	ID	rate
-9	16	ASSIGN	=
-9	18	FLOAT_LIT	2.5
+3	1	INT	int
+3	5	KAAM	kaam
+3	10	ID	main
+3	14	LPAREN	(
+3	15	RPAREN	)
+4	1	LBRACE	{
+5	5	INT	int
+5	9	ID	a
+5	11	ASSIGN	=
+5	13	INT_LIT	17
+5	15	SEMI	;
+6	5	INT	int
+6	9	ID	b
+6	11	ASSIGN	=
+6	13	INT_LIT	5
+6	14	SEMI	;
+7	5	FLOAT	float
+7	11	ID	rate
+7	16	ASSIGN	=
 ```
 
 ### 4.2 Syntax tree file (.ast), written by the parser
@@ -857,22 +1029,22 @@ The statement `return a + b;` in the function `add` of functions.ast:
 ```
 {
   "kind": "Return",
-  "line": 7,
+  "line": 5,
   "col": 5,
   "value": {
     "kind": "Binary",
-    "line": 7,
+    "line": 5,
     "col": 14,
     "op": "+",
     "left": {
       "kind": "Var",
-      "line": 7,
+      "line": 5,
       "col": 12,
       "name": "a"
     },
     "right": {
       "kind": "Var",
-      "line": 7,
+      "line": 5,
       "col": 16,
       "name": "b"
     }
@@ -893,23 +1065,23 @@ The line `float price = a * rate;` in basics.sast. Here `a` is int and `rate` is
 ```
 {
   "kind": "VarDecl",
-  "line": 22,
+  "line": 20,
   "col": 5,
   "var_type": "float",
   "name": "price",
   "init": {
     "kind": "Binary",
-    "line": 22,
+    "line": 20,
     "col": 21,
     "op": "*",
     "left": {
       "kind": "Cast",
-      "line": 22,
+      "line": 20,
       "col": 19,
       "to": "float",
       "expr": {
         "kind": "Var",
-        "line": 22,
+        "line": 20,
         "col": 19,
         "name": "a",
         "sym": 2,
@@ -919,7 +1091,7 @@ The line `float price = a * rate;` in basics.sast. Here `a` is int and `rate` is
     },
     "right": {
       "kind": "Var",
-      "line": 22,
+      "line": 20,
       "col": 23,
       "name": "rate",
       "sym": 4,
@@ -956,18 +1128,18 @@ basics.sym:
 # SYMBOL	id	scope	name	kind	type	line	params
 SCOPE	0	-	global
 SCOPE	1	0	main
-SCOPE	2	1	block@47
-SYMBOL	1	0	main	func	int	5	-
-SYMBOL	2	1	a	var	int	7	-
-SYMBOL	3	1	b	var	int	8	-
-SYMBOL	4	1	rate	var	float	9	-
-SYMBOL	5	1	total	var	int	10	-
-SYMBOL	6	1	price	var	float	22	-
-SYMBOL	7	1	whole	var	int	26	-
-SYMBOL	8	1	neg	var	int	29	-
-SYMBOL	9	1	x	var	int	46	-
-SYMBOL	10	2	x	var	int	48	-
-SYMBOL	11	1	seconds	var	int	53	-
+SCOPE	2	1	block@45
+SYMBOL	1	0	main	func	int	3	-
+SYMBOL	2	1	a	var	int	5	-
+SYMBOL	3	1	b	var	int	6	-
+SYMBOL	4	1	rate	var	float	7	-
+SYMBOL	5	1	total	var	int	8	-
+SYMBOL	6	1	price	var	float	20	-
+SYMBOL	7	1	whole	var	int	24	-
+SYMBOL	8	1	neg	var	int	27	-
+SYMBOL	9	1	x	var	int	44	-
+SYMBOL	10	2	x	var	int	46	-
+SYMBOL	11	1	seconds	var	int	51	-
 ```
 
 ### 4.5 Three address code files (.tac and .opt.tac), written by the code generators
