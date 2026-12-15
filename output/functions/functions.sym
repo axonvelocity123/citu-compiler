@@ -10,10 +10,10 @@ SCOPE	5	4	block@20
 SCOPE	6	0	fib
 SCOPE	7	0	average
 SCOPE	8	0	table
-SCOPE	9	8	for@42
+SCOPE	9	8	keliye@42
 SCOPE	10	9	block@43
 SCOPE	11	0	main
-SCOPE	12	11	for@56
+SCOPE	12	11	keliye@56
 SCOPE	13	12	block@57
 SYMBOL	1	0	add	func	int	3	int,int
 SYMBOL	2	0	factorial	func	int	8	int
