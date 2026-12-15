@@ -314,14 +314,14 @@ static void stmt(Node *node)
         loop_depth--;
         break;
     case K_For: {
-        char *owner = xsprintf("for@%d", node->line);
+        char *owner = xsprintf("keliye@%d", node->line);
         table_enter(table, owner);
         free(owner);
         if (node->a) {
             stmt(node->a);
         }
         if (node->b) {
-            condition(node->b, "for");
+            condition(node->b, "keliye");
         }
         if (node->c) {
             stmt(node->c);
@@ -334,12 +334,12 @@ static void stmt(Node *node)
     }
     case K_Break:
         if (loop_depth == 0) {
-            ERR(node, "'break' is not inside a loop");
+            ERR(node, "'toro' is not inside a loop");
         }
         break;
     case K_Continue:
         if (loop_depth == 0) {
-            ERR(node, "'continue' is not inside a loop");
+            ERR(node, "'lagerho' is not inside a loop");
         }
         break;
     case K_Return: {
