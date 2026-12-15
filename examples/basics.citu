@@ -2,10 +2,10 @@
 
 int kaam main()
 {
-    int a = 17;
-    int b = 5;
-    float rate = 2.5;
-    int total = 0;
+    int a lagado 17;
+    int b lagado 5;
+    float rate lagado 2.5;
+    int total lagado 0;
 
     printf("a = %d, b = %d\n", a, b);
     printf("a + b = %d\n", a + b);
@@ -14,17 +14,17 @@ int kaam main()
     printf("a / b = %d\n", a / b);
     printf("a %% b = %d\n", a % b);
 
-    total = a * b + 3;
+    total lagado a * b + 3;
     printf("total = %d\n", total);
 
-    float price = a * rate;
+    float price lagado a * rate;
     printf("price = %f\n", price);
     printf("price / 4 = %.2f\n", price / 4);
 
-    int whole = price;
+    int whole lagado price;
     printf("price stored in an int = %d\n", whole);
 
-    int neg = -a + b * 2;
+    int neg lagado -a + b * 2;
     printf("neg = %d\n", neg);
 
     printf("a > b gives %d\n", a > b);
@@ -41,14 +41,14 @@ int kaam main()
     total--;
     printf("total = %d\n", total);
 
-    int x = 1;
+    int x lagado 1;
     {
-        int x = 100;
+        int x lagado 100;
         printf("inner x = %d\n", x);
     }
     printf("outer x = %d\n", x);
 
-    int seconds = 60 * 60 * 24;
+    int seconds lagado 60 * 60 * 24;
     printf("seconds in a day = %d\n", seconds);
-    return 0;
+    wapsi 0;
 }

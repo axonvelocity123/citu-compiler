@@ -1,18 +1,18 @@
-// loops.citu : jabtak, for, agar and magar
+// loops.citu : jabtak, keliye, agar and magar
 
 int kaam main()
 {
-    int i = 1;
-    int sum = 0;
+    int i lagado 1;
+    int sum lagado 0;
     jabtak (i <= 10)
     {
-        sum = sum + i;
-        i = i + 1;
+        sum lagado sum + i;
+        i lagado i + 1;
     }
     printf("sum of 1 to 10 = %d\n", sum);
 
     printf("even or odd:\n");
-    for (int n = 1; n <= 6; n++)
+    keliye (int n lagado 1; n <= 6; n++)
     {
         agar (n % 2 == 0)
         {
@@ -24,7 +24,7 @@ int kaam main()
         }
     }
 
-    int marks = 72;
+    int marks lagado 72;
     agar (marks >= 85)
         printf("grade A\n");
     magar agar (marks >= 70)
@@ -35,15 +35,15 @@ int kaam main()
         printf("fail\n");
 
     printf("primes up to 30:\n");
-    for (int p = 2; p <= 30; p++)
+    keliye (int p lagado 2; p <= 30; p++)
     {
-        int isprime = 1;
-        for (int d = 2; d * d <= p; d++)
+        int isprime lagado 1;
+        keliye (int d lagado 2; d * d <= p; d++)
         {
             agar (p % d == 0)
             {
-                isprime = 0;
-                break;
+                isprime lagado 0;
+                toro;
             }
         }
         agar (isprime)
@@ -51,14 +51,14 @@ int kaam main()
     }
 
     printf("odd numbers up to 10 using continue:\n");
-    int k = 0;
+    int k lagado 0;
     jabtak (k < 10)
     {
         k++;
         agar (k % 2 == 0)
-            continue;
+            lagerho;
         printf("%d ", k);
     }
     printf("\n");
-    return 0;
+    wapsi 0;
 }
