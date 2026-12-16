@@ -2,6 +2,7 @@
 
 Name: Zamol\
 Student ID: BSCS23045\
+Repository: https://github.com/axonvelocity123/citu-compiler\
 Course: Compiler Construction, Information Technology University (ITU)\
 Date: December 2026
 
@@ -11,6 +12,7 @@ Date: December 2026
 2. Citu Language Grammar
 3. Data Structures
 4. Intermediate File Formats
+5. Git Repository
 
 ## About the language and the compiler
 
@@ -1248,3 +1250,16 @@ endfunc
 ```
 
 The virtual machine starts at the function `main`. It runs the instructions of a function one by one using a program counter, and a jump sets the counter to the index stored for the label. In `fib` the call `fib(n - 1)` becomes a `param` followed by `call`, and the result is kept in a temporary before the addition.
+
+## 5. Git Repository
+
+Student ID: BSCS23045
+
+Repository URL: https://github.com/axonvelocity123/citu-compiler
+
+The repository is private. The instructor and the TA have access as collaborators:
+
+- umarsuleman@gmail.com
+- mscs24052@itu.edu.pk
+
+This document is in the doc folder of the repository, next to its PDF copy. The three example programs are in the examples folder, the compiler is in the src folder and the grammar file is in the tools folder.
