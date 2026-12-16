@@ -49,6 +49,17 @@ static void add(Lexer *lx, TokenType type, size_t start, int line, int col)
     free(text);
 }
 
+static int at_include(const Lexer *lx)
+{
+    const char *word = "#include";
+    size_t n = strlen(word);
+    if (lx->pos + n > lx->len || strncmp(lx->src + lx->pos, word, n) != 0) {
+        return 0;
+    }
+    int next = lx->pos + n < lx->len ? lx->src[lx->pos + n] : 0;
+    return !is_letter(next) && !is_digit(next);
+}
+
 static void skip_line(Lexer *lx)
 {
     while (lx->pos < lx->len && peek(lx, 0) != '\n') {
@@ -209,6 +220,8 @@ void lex(const char *source, TokenList *tokens, ErrorList *errors)
         if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') {
             advance(&lx);
         } else if (ch == '/' && peek(&lx, 1) == '/') {
+            skip_line(&lx);
+        } else if (ch == '#' && at_include(&lx)) {
             skip_line(&lx);
         } else if (ch == '/' && peek(&lx, 1) == '*') {
             block_comment(&lx, line, col);
