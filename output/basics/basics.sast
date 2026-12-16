@@ -25,7 +25,7 @@
             "init": {
               "kind": "IntLit",
               "line": 5,
-              "col": 18,
+              "col": 13,
               "value": 17,
               "type": "int"
             },
@@ -40,7 +40,7 @@
             "init": {
               "kind": "IntLit",
               "line": 6,
-              "col": 18,
+              "col": 13,
               "value": 5,
               "type": "int"
             },
@@ -55,7 +55,7 @@
             "init": {
               "kind": "FloatLit",
               "line": 7,
-              "col": 23,
+              "col": 18,
               "value": 2.5,
               "type": "float"
             },
@@ -70,7 +70,7 @@
             "init": {
               "kind": "IntLit",
               "line": 8,
-              "col": 22,
+              "col": 17,
               "value": 0,
               "type": "int"
             },
@@ -263,17 +263,17 @@
             "value": {
               "kind": "Binary",
               "line": 17,
-              "col": 24,
+              "col": 19,
               "op": "+",
               "left": {
                 "kind": "Binary",
                 "line": 17,
-                "col": 20,
+                "col": 15,
                 "op": "*",
                 "left": {
                   "kind": "Var",
                   "line": 17,
-                  "col": 18,
+                  "col": 13,
                   "name": "a",
                   "sym": 2,
                   "type": "int"
@@ -281,7 +281,7 @@
                 "right": {
                   "kind": "Var",
                   "line": 17,
-                  "col": 22,
+                  "col": 17,
                   "name": "b",
                   "sym": 3,
                   "type": "int"
@@ -291,7 +291,7 @@
               "right": {
                 "kind": "IntLit",
                 "line": 17,
-                "col": 26,
+                "col": 21,
                 "value": 3,
                 "type": "int"
               },
@@ -324,17 +324,17 @@
             "init": {
               "kind": "Binary",
               "line": 20,
-              "col": 26,
+              "col": 21,
               "op": "*",
               "left": {
                 "kind": "Cast",
                 "line": 20,
-                "col": 24,
+                "col": 19,
                 "to": "float",
                 "expr": {
                   "kind": "Var",
                   "line": 20,
-                  "col": 24,
+                  "col": 19,
                   "name": "a",
                   "sym": 2,
                   "type": "int"
@@ -344,7 +344,7 @@
               "right": {
                 "kind": "Var",
                 "line": 20,
-                "col": 28,
+                "col": 23,
                 "name": "rate",
                 "sym": 4,
                 "type": "float"
@@ -415,12 +415,12 @@
             "init": {
               "kind": "Cast",
               "line": 24,
-              "col": 22,
+              "col": 17,
               "to": "int",
               "expr": {
                 "kind": "Var",
                 "line": 24,
-                "col": 22,
+                "col": 17,
                 "name": "price",
                 "sym": 6,
                 "type": "float"
@@ -454,17 +454,17 @@
             "init": {
               "kind": "Binary",
               "line": 27,
-              "col": 23,
+              "col": 18,
               "op": "+",
               "left": {
                 "kind": "Unary",
                 "line": 27,
-                "col": 20,
+                "col": 15,
                 "op": "-",
                 "operand": {
                   "kind": "Var",
                   "line": 27,
-                  "col": 21,
+                  "col": 16,
                   "name": "a",
                   "sym": 2,
                   "type": "int"
@@ -474,12 +474,12 @@
               "right": {
                 "kind": "Binary",
                 "line": 27,
-                "col": 27,
+                "col": 22,
                 "op": "*",
                 "left": {
                   "kind": "Var",
                   "line": 27,
-                  "col": 25,
+                  "col": 20,
                   "name": "b",
                   "sym": 3,
                   "type": "int"
@@ -487,7 +487,7 @@
                 "right": {
                   "kind": "IntLit",
                   "line": 27,
-                  "col": 29,
+                  "col": 24,
                   "value": 2,
                   "type": "int"
                 },
@@ -919,7 +919,7 @@
             "init": {
               "kind": "IntLit",
               "line": 44,
-              "col": 18,
+              "col": 13,
               "value": 1,
               "type": "int"
             },
@@ -939,7 +939,7 @@
                 "init": {
                   "kind": "IntLit",
                   "line": 46,
-                  "col": 22,
+                  "col": 17,
                   "value": 100,
                   "type": "int"
                 },
@@ -988,24 +988,24 @@
             "init": {
               "kind": "Binary",
               "line": 51,
-              "col": 32,
+              "col": 27,
               "op": "*",
               "left": {
                 "kind": "Binary",
                 "line": 51,
-                "col": 27,
+                "col": 22,
                 "op": "*",
                 "left": {
                   "kind": "IntLit",
                   "line": 51,
-                  "col": 24,
+                  "col": 19,
                   "value": 60,
                   "type": "int"
                 },
                 "right": {
                   "kind": "IntLit",
                   "line": 51,
-                  "col": 29,
+                  "col": 24,
                   "value": 60,
                   "type": "int"
                 },
@@ -1014,7 +1014,7 @@
               "right": {
                 "kind": "IntLit",
                 "line": 51,
-                "col": 34,
+                "col": 29,
                 "value": 24,
                 "type": "int"
               },

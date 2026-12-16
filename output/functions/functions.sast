@@ -14,7 +14,7 @@
         {
           "kind": "Param",
           "line": 3,
-          "col": 14,
+          "col": 9,
           "name": "a",
           "var_type": "int",
           "sym": 8
@@ -22,7 +22,7 @@
         {
           "kind": "Param",
           "line": 3,
-          "col": 21,
+          "col": 16,
           "name": "b",
           "var_type": "int",
           "sym": 9
@@ -75,7 +75,7 @@
         {
           "kind": "Param",
           "line": 8,
-          "col": 20,
+          "col": 15,
           "name": "n",
           "var_type": "int",
           "sym": 10
@@ -199,7 +199,7 @@
         {
           "kind": "Param",
           "line": 17,
-          "col": 14,
+          "col": 9,
           "name": "a",
           "var_type": "int",
           "sym": 11
@@ -207,7 +207,7 @@
         {
           "kind": "Param",
           "line": 17,
-          "col": 21,
+          "col": 16,
           "name": "b",
           "var_type": "int",
           "sym": 12
@@ -258,12 +258,12 @@
                   "init": {
                     "kind": "Binary",
                     "line": 21,
-                    "col": 24,
+                    "col": 19,
                     "op": "%",
                     "left": {
                       "kind": "Var",
                       "line": 21,
-                      "col": 22,
+                      "col": 17,
                       "name": "a",
                       "sym": 11,
                       "type": "int"
@@ -271,7 +271,7 @@
                     "right": {
                       "kind": "Var",
                       "line": 21,
-                      "col": 26,
+                      "col": 21,
                       "name": "b",
                       "sym": 12,
                       "type": "int"
@@ -288,7 +288,7 @@
                   "value": {
                     "kind": "Var",
                     "line": 22,
-                    "col": 18,
+                    "col": 13,
                     "name": "b",
                     "sym": 12,
                     "type": "int"
@@ -303,7 +303,7 @@
                   "value": {
                     "kind": "Var",
                     "line": 23,
-                    "col": 18,
+                    "col": 13,
                     "name": "r",
                     "sym": 13,
                     "type": "int"
@@ -340,7 +340,7 @@
         {
           "kind": "Param",
           "line": 28,
-          "col": 14,
+          "col": 9,
           "name": "n",
           "var_type": "int",
           "sym": 14
@@ -482,7 +482,7 @@
         {
           "kind": "Param",
           "line": 35,
-          "col": 20,
+          "col": 15,
           "name": "a",
           "var_type": "int",
           "sym": 15
@@ -490,7 +490,7 @@
         {
           "kind": "Param",
           "line": 35,
-          "col": 27,
+          "col": 22,
           "name": "b",
           "var_type": "int",
           "sym": 16
@@ -498,7 +498,7 @@
         {
           "kind": "Param",
           "line": 35,
-          "col": 34,
+          "col": 29,
           "name": "c",
           "var_type": "int",
           "sym": 17
@@ -587,7 +587,7 @@
         {
           "kind": "Param",
           "line": 40,
-          "col": 17,
+          "col": 12,
           "name": "n",
           "var_type": "int",
           "sym": 18
@@ -611,7 +611,7 @@
               "init": {
                 "kind": "IntLit",
                 "line": 42,
-                "col": 26,
+                "col": 21,
                 "value": 1,
                 "type": "int"
               },
@@ -620,12 +620,12 @@
             "cond": {
               "kind": "Binary",
               "line": 42,
-              "col": 31,
+              "col": 26,
               "op": "<=",
               "left": {
                 "kind": "Var",
                 "line": 42,
-                "col": 29,
+                "col": 24,
                 "name": "i",
                 "sym": 19,
                 "type": "int"
@@ -633,7 +633,7 @@
               "right": {
                 "kind": "IntLit",
                 "line": 42,
-                "col": 34,
+                "col": 29,
                 "value": 5,
                 "type": "int"
               },
@@ -642,17 +642,17 @@
             "update": {
               "kind": "Assign",
               "line": 42,
-              "col": 37,
+              "col": 32,
               "name": "i",
               "value": {
                 "kind": "Binary",
                 "line": 42,
-                "col": 38,
+                "col": 33,
                 "op": "+",
                 "left": {
                   "kind": "Var",
                   "line": 42,
-                  "col": 37,
+                  "col": 32,
                   "name": "i",
                   "sym": 19,
                   "type": "int"
@@ -660,7 +660,7 @@
                 "right": {
                   "kind": "IntLit",
                   "line": 42,
-                  "col": 38,
+                  "col": 33,
                   "value": 1,
                   "type": "int"
                 },
@@ -905,7 +905,7 @@
               "init": {
                 "kind": "IntLit",
                 "line": 56,
-                "col": 26,
+                "col": 21,
                 "value": 0,
                 "type": "int"
               },
@@ -914,12 +914,12 @@
             "cond": {
               "kind": "Binary",
               "line": 56,
-              "col": 31,
+              "col": 26,
               "op": "<",
               "left": {
                 "kind": "Var",
                 "line": 56,
-                "col": 29,
+                "col": 24,
                 "name": "k",
                 "sym": 20,
                 "type": "int"
@@ -927,7 +927,7 @@
               "right": {
                 "kind": "IntLit",
                 "line": 56,
-                "col": 33,
+                "col": 28,
                 "value": 10,
                 "type": "int"
               },
@@ -936,17 +936,17 @@
             "update": {
               "kind": "Assign",
               "line": 56,
-              "col": 37,
+              "col": 32,
               "name": "k",
               "value": {
                 "kind": "Binary",
                 "line": 56,
-                "col": 38,
+                "col": 33,
                 "op": "+",
                 "left": {
                   "kind": "Var",
                   "line": 56,
-                  "col": 37,
+                  "col": 32,
                   "name": "k",
                   "sym": 20,
                   "type": "int"
@@ -954,7 +954,7 @@
                 "right": {
                   "kind": "IntLit",
                   "line": 56,
-                  "col": 38,
+                  "col": 33,
                   "value": 1,
                   "type": "int"
                 },

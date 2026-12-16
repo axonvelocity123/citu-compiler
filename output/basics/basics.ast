@@ -25,7 +25,7 @@
             "init": {
               "kind": "IntLit",
               "line": 5,
-              "col": 18,
+              "col": 13,
               "value": 17
             }
           },
@@ -38,7 +38,7 @@
             "init": {
               "kind": "IntLit",
               "line": 6,
-              "col": 18,
+              "col": 13,
               "value": 5
             }
           },
@@ -51,7 +51,7 @@
             "init": {
               "kind": "FloatLit",
               "line": 7,
-              "col": 23,
+              "col": 18,
               "value": 2.5
             }
           },
@@ -64,7 +64,7 @@
             "init": {
               "kind": "IntLit",
               "line": 8,
-              "col": 22,
+              "col": 17,
               "value": 0
             }
           },
@@ -226,30 +226,30 @@
             "value": {
               "kind": "Binary",
               "line": 17,
-              "col": 24,
+              "col": 19,
               "op": "+",
               "left": {
                 "kind": "Binary",
                 "line": 17,
-                "col": 20,
+                "col": 15,
                 "op": "*",
                 "left": {
                   "kind": "Var",
                   "line": 17,
-                  "col": 18,
+                  "col": 13,
                   "name": "a"
                 },
                 "right": {
                   "kind": "Var",
                   "line": 17,
-                  "col": 22,
+                  "col": 17,
                   "name": "b"
                 }
               },
               "right": {
                 "kind": "IntLit",
                 "line": 17,
-                "col": 26,
+                "col": 21,
                 "value": 3
               }
             }
@@ -277,18 +277,18 @@
             "init": {
               "kind": "Binary",
               "line": 20,
-              "col": 26,
+              "col": 21,
               "op": "*",
               "left": {
                 "kind": "Var",
                 "line": 20,
-                "col": 24,
+                "col": 19,
                 "name": "a"
               },
               "right": {
                 "kind": "Var",
                 "line": 20,
-                "col": 28,
+                "col": 23,
                 "name": "rate"
               }
             }
@@ -342,7 +342,7 @@
             "init": {
               "kind": "Var",
               "line": 24,
-              "col": 22,
+              "col": 17,
               "name": "price"
             }
           },
@@ -369,35 +369,35 @@
             "init": {
               "kind": "Binary",
               "line": 27,
-              "col": 23,
+              "col": 18,
               "op": "+",
               "left": {
                 "kind": "Unary",
                 "line": 27,
-                "col": 20,
+                "col": 15,
                 "op": "-",
                 "operand": {
                   "kind": "Var",
                   "line": 27,
-                  "col": 21,
+                  "col": 16,
                   "name": "a"
                 }
               },
               "right": {
                 "kind": "Binary",
                 "line": 27,
-                "col": 27,
+                "col": 22,
                 "op": "*",
                 "left": {
                   "kind": "Var",
                   "line": 27,
-                  "col": 25,
+                  "col": 20,
                   "name": "b"
                 },
                 "right": {
                   "kind": "IntLit",
                   "line": 27,
-                  "col": 29,
+                  "col": 24,
                   "value": 2
                 }
               }
@@ -758,7 +758,7 @@
             "init": {
               "kind": "IntLit",
               "line": 44,
-              "col": 18,
+              "col": 13,
               "value": 1
             }
           },
@@ -776,7 +776,7 @@
                 "init": {
                   "kind": "IntLit",
                   "line": 46,
-                  "col": 22,
+                  "col": 17,
                   "value": 100
                 }
               },
@@ -819,30 +819,30 @@
             "init": {
               "kind": "Binary",
               "line": 51,
-              "col": 32,
+              "col": 27,
               "op": "*",
               "left": {
                 "kind": "Binary",
                 "line": 51,
-                "col": 27,
+                "col": 22,
                 "op": "*",
                 "left": {
                   "kind": "IntLit",
                   "line": 51,
-                  "col": 24,
+                  "col": 19,
                   "value": 60
                 },
                 "right": {
                   "kind": "IntLit",
                   "line": 51,
-                  "col": 29,
+                  "col": 24,
                   "value": 60
                 }
               },
               "right": {
                 "kind": "IntLit",
                 "line": 51,
-                "col": 34,
+                "col": 29,
                 "value": 24
               }
             }

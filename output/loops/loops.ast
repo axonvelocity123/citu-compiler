@@ -25,7 +25,7 @@
             "init": {
               "kind": "IntLit",
               "line": 5,
-              "col": 18,
+              "col": 13,
               "value": 1
             }
           },
@@ -38,7 +38,7 @@
             "init": {
               "kind": "IntLit",
               "line": 6,
-              "col": 20,
+              "col": 15,
               "value": 0
             }
           },
@@ -77,18 +77,18 @@
                   "value": {
                     "kind": "Binary",
                     "line": 9,
-                    "col": 24,
+                    "col": 19,
                     "op": "+",
                     "left": {
                       "kind": "Var",
                       "line": 9,
-                      "col": 20,
+                      "col": 15,
                       "name": "sum"
                     },
                     "right": {
                       "kind": "Var",
                       "line": 9,
-                      "col": 26,
+                      "col": 21,
                       "name": "i"
                     }
                   }
@@ -101,18 +101,18 @@
                   "value": {
                     "kind": "Binary",
                     "line": 10,
-                    "col": 20,
+                    "col": 15,
                     "op": "+",
                     "left": {
                       "kind": "Var",
                       "line": 10,
-                      "col": 18,
+                      "col": 13,
                       "name": "i"
                     },
                     "right": {
                       "kind": "IntLit",
                       "line": 10,
-                      "col": 22,
+                      "col": 17,
                       "value": 1
                     }
                   }
@@ -154,48 +154,48 @@
               "init": {
                 "kind": "IntLit",
                 "line": 15,
-                "col": 26,
+                "col": 21,
                 "value": 1
               }
             },
             "cond": {
               "kind": "Binary",
               "line": 15,
-              "col": 31,
+              "col": 26,
               "op": "<=",
               "left": {
                 "kind": "Var",
                 "line": 15,
-                "col": 29,
+                "col": 24,
                 "name": "n"
               },
               "right": {
                 "kind": "IntLit",
                 "line": 15,
-                "col": 34,
+                "col": 29,
                 "value": 6
               }
             },
             "update": {
               "kind": "Assign",
               "line": 15,
-              "col": 37,
+              "col": 32,
               "name": "n",
               "value": {
                 "kind": "Binary",
                 "line": 15,
-                "col": 38,
+                "col": 33,
                 "op": "+",
                 "left": {
                   "kind": "Var",
                   "line": 15,
-                  "col": 37,
+                  "col": 32,
                   "name": "n"
                 },
                 "right": {
                   "kind": "IntLit",
                   "line": 15,
-                  "col": 38,
+                  "col": 33,
                   "value": 1
                 }
               }
@@ -294,7 +294,7 @@
             "init": {
               "kind": "IntLit",
               "line": 27,
-              "col": 22,
+              "col": 17,
               "value": 72
             }
           },
@@ -415,48 +415,48 @@
               "init": {
                 "kind": "IntLit",
                 "line": 38,
-                "col": 26,
+                "col": 21,
                 "value": 2
               }
             },
             "cond": {
               "kind": "Binary",
               "line": 38,
-              "col": 31,
+              "col": 26,
               "op": "<=",
               "left": {
                 "kind": "Var",
                 "line": 38,
-                "col": 29,
+                "col": 24,
                 "name": "p"
               },
               "right": {
                 "kind": "IntLit",
                 "line": 38,
-                "col": 34,
+                "col": 29,
                 "value": 30
               }
             },
             "update": {
               "kind": "Assign",
               "line": 38,
-              "col": 38,
+              "col": 33,
               "name": "p",
               "value": {
                 "kind": "Binary",
                 "line": 38,
-                "col": 39,
+                "col": 34,
                 "op": "+",
                 "left": {
                   "kind": "Var",
                   "line": 38,
-                  "col": 38,
+                  "col": 33,
                   "name": "p"
                 },
                 "right": {
                   "kind": "IntLit",
                   "line": 38,
-                  "col": 39,
+                  "col": 34,
                   "value": 1
                 }
               }
@@ -475,7 +475,7 @@
                   "init": {
                     "kind": "IntLit",
                     "line": 40,
-                    "col": 28,
+                    "col": 23,
                     "value": 1
                   }
                 },
@@ -492,60 +492,60 @@
                     "init": {
                       "kind": "IntLit",
                       "line": 41,
-                      "col": 30,
+                      "col": 25,
                       "value": 2
                     }
                   },
                   "cond": {
                     "kind": "Binary",
                     "line": 41,
-                    "col": 39,
+                    "col": 34,
                     "op": "<=",
                     "left": {
                       "kind": "Binary",
                       "line": 41,
-                      "col": 35,
+                      "col": 30,
                       "op": "*",
                       "left": {
                         "kind": "Var",
                         "line": 41,
-                        "col": 33,
+                        "col": 28,
                         "name": "d"
                       },
                       "right": {
                         "kind": "Var",
                         "line": 41,
-                        "col": 37,
+                        "col": 32,
                         "name": "d"
                       }
                     },
                     "right": {
                       "kind": "Var",
                       "line": 41,
-                      "col": 42,
+                      "col": 37,
                       "name": "p"
                     }
                   },
                   "update": {
                     "kind": "Assign",
                     "line": 41,
-                    "col": 45,
+                    "col": 40,
                     "name": "d",
                     "value": {
                       "kind": "Binary",
                       "line": 41,
-                      "col": 46,
+                      "col": 41,
                       "op": "+",
                       "left": {
                         "kind": "Var",
                         "line": 41,
-                        "col": 45,
+                        "col": 40,
                         "name": "d"
                       },
                       "right": {
                         "kind": "IntLit",
                         "line": 41,
-                        "col": 46,
+                        "col": 41,
                         "value": 1
                       }
                     }
@@ -602,7 +602,7 @@
                               "value": {
                                 "kind": "IntLit",
                                 "line": 45,
-                                "col": 32,
+                                "col": 27,
                                 "value": 0
                               }
                             },
@@ -663,7 +663,7 @@
             "init": {
               "kind": "IntLit",
               "line": 54,
-              "col": 18,
+              "col": 13,
               "value": 0
             }
           },

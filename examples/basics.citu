@@ -1,11 +1,11 @@
 // basics.citu : variables, arithmetic, conversions and printf
 
-int kaam main()
+int main()
 {
-    int a lagado 17;
-    int b lagado 5;
-    float rate lagado 2.5;
-    int total lagado 0;
+    int a = 17;
+    int b = 5;
+    float rate = 2.5;
+    int total = 0;
 
     printf("a = %d, b = %d\n", a, b);
     printf("a + b = %d\n", a + b);
@@ -14,17 +14,17 @@ int kaam main()
     printf("a / b = %d\n", a / b);
     printf("a %% b = %d\n", a % b);
 
-    total lagado a * b + 3;
+    total = a * b + 3;
     printf("total = %d\n", total);
 
-    float price lagado a * rate;
+    float price = a * rate;
     printf("price = %f\n", price);
     printf("price / 4 = %.2f\n", price / 4);
 
-    int whole lagado price;
+    int whole = price;
     printf("price stored in an int = %d\n", whole);
 
-    int neg lagado -a + b * 2;
+    int neg = -a + b * 2;
     printf("neg = %d\n", neg);
 
     printf("a > b gives %d\n", a > b);
@@ -41,14 +41,14 @@ int kaam main()
     total--;
     printf("total = %d\n", total);
 
-    int x lagado 1;
+    int x = 1;
     {
-        int x lagado 100;
+        int x = 100;
         printf("inner x = %d\n", x);
     }
     printf("outer x = %d\n", x);
 
-    int seconds lagado 60 * 60 * 24;
+    int seconds = 60 * 60 * 24;
     printf("seconds in a day = %d\n", seconds);
     wapsi 0;
 }
