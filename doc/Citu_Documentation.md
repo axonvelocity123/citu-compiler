@@ -14,7 +14,7 @@ Date: December 2026
 
 ## About the language and the compiler
 
-Citu is the C language with the keywords written in Urdu. Three control keywords are changed, six more words are replaced or added (`toro`, `lagado`, `keliye`, `wapsi`, `lagerho` and `kaam`), and everything else is C:
+Citu is the C language with seven control words written in Urdu. Everything else is C:
 
 | C | Citu |
 |---|---|
@@ -25,12 +25,10 @@ Citu is the C language with the keywords written in Urdu. Three control keywords
 | for | keliye |
 | return | wapsi |
 | continue | lagerho |
-| = (assignment) | lagado |
-| (nothing, a function has no keyword) | kaam |
 
-So an else-if chain is written `magar agar`. `toro` (Urdu for break) leaves a loop, `lagerho` (Urdu for keep going) jumps to the next pass, `keliye` (Urdu for for) starts the counting loop and `wapsi` (Urdu for return) gives a value back from a function. `lagado` (Urdu for put or apply) is the assignment sign, so `x = 5;` is written `x lagado 5;` and `int x = 5;` is written `int x lagado 5;`. A function is written with `kaam` between its return type and its name, for example `int kaam add(int a, int b)`. The words `if`, `else`, `while`, `break`, `for`, `return` and `continue` are not keywords in Citu and the sign `=` is not allowed. The other keywords (`int`, `float`, `void`, `printf`) are the same as in C. The short forms `+=`, `-=`, `*=` and `/=` keep their C spelling. Citu is a subset of C. The list of what is left out is at the end of section 2.5.
+So an else-if chain is written `magar agar`. `toro` (Urdu for break) leaves a loop, `lagerho` (Urdu for keep going) jumps to the next pass, `keliye` (Urdu for for) starts the counting loop and `wapsi` (Urdu for return) gives a value back from a function. The words `if`, `else`, `while`, `for`, `return`, `break` and `continue` are not keywords in Citu. The types (`int`, `float`, `void`), `printf`, the assignment sign `=` and all the operators are the same as in C, and a function is written as in C, for example `int add(int a, int b)`. Citu is a subset of C. The list of what is left out is at the end of section 2.5.
 
-A Citu program has no `#include` line and no header. `printf` is part of the language itself.
+A Citu program does not need an `#include` line or a header, because `printf` is part of the language itself. If a program starts with an `#include` line, the lexer skips it.
 
 The compiler is written in C (C11) and needs only gcc and make, no outside libraries. It is split into stages, and every stage reads the file made by the stage before it and writes its own file, so each stage can be run and checked on its own.
 
@@ -43,7 +41,7 @@ The compiler is written in C (C11) and needs only gcc and make, no outside libra
 | 4 part 2 | Code generator 2 (slightly optimized) | src/codegen.c with -O | program.sast | program.opt.tac |
 | | Virtual machine (runs the code) | src/vm.c | program.tac or program.opt.tac | output on the screen |
 
-The virtual machine is there so that the generated code can be executed and checked. For all three examples the output of the compiler was compared with the output of gcc, after replacing agar, magar, jabtak, toro, keliye, wapsi, lagerho and lagado by if, else, while, break, for, return, continue and =, removing the word kaam, and adding `#include <stdio.h>` at the top. The outputs are identical, for both code generators.
+The virtual machine is there so that the generated code can be executed and checked. For all three examples the output of the compiler was compared with the output of gcc, after replacing agar, magar, jabtak, keliye, wapsi, toro and lagerho by if, else, while, for, return, break and continue, and adding `#include <stdio.h>` at the top. The outputs are identical, for both code generators.
 
 Building and running it (from the folder that contains the Makefile):
 
@@ -108,12 +106,12 @@ This program shows variables, arithmetic, the two number types, conversions betw
 ```
 // basics.citu : variables, arithmetic, conversions and printf
 
-int kaam main()
+int main()
 {
-    int a lagado 17;
-    int b lagado 5;
-    float rate lagado 2.5;
-    int total lagado 0;
+    int a = 17;
+    int b = 5;
+    float rate = 2.5;
+    int total = 0;
 
     printf("a = %d, b = %d\n", a, b);
     printf("a + b = %d\n", a + b);
@@ -122,17 +120,17 @@ int kaam main()
     printf("a / b = %d\n", a / b);
     printf("a %% b = %d\n", a % b);
 
-    total lagado a * b + 3;
+    total = a * b + 3;
     printf("total = %d\n", total);
 
-    float price lagado a * rate;
+    float price = a * rate;
     printf("price = %f\n", price);
     printf("price / 4 = %.2f\n", price / 4);
 
-    int whole lagado price;
+    int whole = price;
     printf("price stored in an int = %d\n", whole);
 
-    int neg lagado -a + b * 2;
+    int neg = -a + b * 2;
     printf("neg = %d\n", neg);
 
     printf("a > b gives %d\n", a > b);
@@ -149,14 +147,14 @@ int kaam main()
     total--;
     printf("total = %d\n", total);
 
-    int x lagado 1;
+    int x = 1;
     {
-        int x lagado 100;
+        int x = 100;
         printf("inner x = %d\n", x);
     }
     printf("outer x = %d\n", x);
 
-    int seconds lagado 60 * 60 * 24;
+    int seconds = 60 * 60 * 24;
     printf("seconds in a day = %d\n", seconds);
     wapsi 0;
 }
@@ -191,7 +189,7 @@ seconds in a day = 86400
 Features shown:
 
 - `int` is a whole number and `float` is a decimal number. Division of two int values gives an int (17 / 5 is 3) and `%` gives the remainder.
-- When an int is mixed with a float the int is converted automatically (`a * rate`, `price / 4`). Storing a float in an int cuts off the decimal part (`int whole lagado price` gives 42).
+- When an int is mixed with a float the int is converted automatically (`a * rate`, `price / 4`). Storing a float in an int cuts off the decimal part (`int whole = price` gives 42).
 - Comparisons give 1 for true and 0 for false. `&&`, `||` and `!` are and, or and not.
 - `+=`, `-=`, `*=`, `++` and `--` are short forms of assignment.
 - `printf` takes a format string with `%d` (int), `%f` (float, 6 digits after the point), `%.2f` (2 digits) and `%%` (a percent sign).
@@ -205,19 +203,19 @@ This program shows the `jabtak` loop, the `keliye` loop, `agar` and `magar` deci
 ```
 // loops.citu : jabtak, keliye, agar and magar
 
-int kaam main()
+int main()
 {
-    int i lagado 1;
-    int sum lagado 0;
+    int i = 1;
+    int sum = 0;
     jabtak (i <= 10)
     {
-        sum lagado sum + i;
-        i lagado i + 1;
+        sum = sum + i;
+        i = i + 1;
     }
     printf("sum of 1 to 10 = %d\n", sum);
 
     printf("even or odd:\n");
-    keliye (int n lagado 1; n <= 6; n++)
+    keliye (int n = 1; n <= 6; n++)
     {
         agar (n % 2 == 0)
         {
@@ -229,7 +227,7 @@ int kaam main()
         }
     }
 
-    int marks lagado 72;
+    int marks = 72;
     agar (marks >= 85)
         printf("grade A\n");
     magar agar (marks >= 70)
@@ -240,14 +238,14 @@ int kaam main()
         printf("fail\n");
 
     printf("primes up to 30:\n");
-    keliye (int p lagado 2; p <= 30; p++)
+    keliye (int p = 2; p <= 30; p++)
     {
-        int isprime lagado 1;
-        keliye (int d lagado 2; d * d <= p; d++)
+        int isprime = 1;
+        keliye (int d = 2; d * d <= p; d++)
         {
             agar (p % d == 0)
             {
-                isprime lagado 0;
+                isprime = 0;
                 toro;
             }
         }
@@ -256,7 +254,7 @@ int kaam main()
     }
 
     printf("odd numbers up to 10 using continue:\n");
-    int k lagado 0;
+    int k = 0;
     jabtak (k < 10)
     {
         k++;
@@ -301,7 +299,7 @@ Features shown:
 - `jabtak (condition) statement` repeats while the condition is not zero.
 - `agar (condition) statement` with an optional `magar statement` is the two way choice. `magar agar` gives an else-if chain (the marks example).
 - The body of `agar`, `magar`, `jabtak` and `keliye` is one statement. It can be a block with braces or a single statement without braces, as in C.
-- `keliye (init; condition; update)` can declare its loop variable (`int n lagado 1`). That variable exists only inside the loop.
+- `keliye (init; condition; update)` can declare its loop variable (`int n = 1`). That variable exists only inside the loop.
 - `toro` leaves the nearest loop (prime check) and `lagerho` jumps to the next pass (odd numbers).
 - A variable declared inside a loop body (`isprime`) is made again, and set to its starting value, on every pass.
 
@@ -312,12 +310,12 @@ This program shows functions with parameters, return values, recursion and a fun
 ```
 // functions.citu : functions, parameters, return values and recursion
 
-int kaam add(int a, int b)
+int add(int a, int b)
 {
     wapsi a + b;
 }
 
-int kaam factorial(int n)
+int factorial(int n)
 {
     agar (n <= 1)
     {
@@ -326,38 +324,38 @@ int kaam factorial(int n)
     wapsi n * factorial(n - 1);
 }
 
-int kaam gcd(int a, int b)
+int gcd(int a, int b)
 {
     jabtak (b != 0)
     {
-        int r lagado a % b;
-        a lagado b;
-        b lagado r;
+        int r = a % b;
+        a = b;
+        b = r;
     }
     wapsi a;
 }
 
-int kaam fib(int n)
+int fib(int n)
 {
     agar (n < 2)
         wapsi n;
     wapsi fib(n - 1) + fib(n - 2);
 }
 
-float kaam average(int a, int b, int c)
+float average(int a, int b, int c)
 {
     wapsi (a + b + c) / 3.0;
 }
 
-void kaam table(int n)
+void table(int n)
 {
-    keliye (int i lagado 1; i <= 5; i++)
+    keliye (int i = 1; i <= 5; i++)
     {
         printf("%d x %d = %d\n", n, i, n * i);
     }
 }
 
-int kaam main()
+int main()
 {
     printf("add(4, 9) = %d\n", add(4, 9));
     printf("5! = %d\n", factorial(5));
@@ -365,7 +363,7 @@ int kaam main()
     printf("gcd(48, 18) = %d\n", gcd(48, 18));
     printf("average = %f\n", average(70, 82, 91));
 
-    keliye (int k lagado 0; k < 10; k++)
+    keliye (int k = 0; k < 10; k++)
     {
         printf("fib(%d) = %d\n", k, fib(k));
     }
@@ -402,7 +400,7 @@ fib(9) = 34
 
 Features shown:
 
-- A function is written like in C, with the word `kaam` between the return type and the name: return type, `kaam`, name, parameters in brackets, then a block. The return type is `int`, `float` or `void`.
+- A function is written like in C: return type, name, parameters in brackets, then a block. The return type is `int`, `float` or `void`.
 - `wapsi` gives back a value. In a `void` function it is used without a value, or left out.
 - `factorial` and `fib` call themselves, so recursion works.
 - `average` returns a float even though its parameters are int, because `/ 3.0` makes the result a float.
@@ -417,7 +415,7 @@ Features shown:
 
 The source file is plain text. The lexer reads it from left to right and groups the characters into tokens.
 
-Whitespace (space, tab, carriage return, new line) separates tokens and is otherwise ignored. There are two kinds of comment: `//` to the end of the line, and `/* ... */` which can go over several lines (an unclosed `/*` is an error). Citu has no preprocessor, so the character `#` is not allowed and a line such as `#include <stdio.h>` is a lexical error. Citu is case sensitive.
+Whitespace (space, tab, carriage return, new line) separates tokens and is otherwise ignored. There are two kinds of comment: `//` to the end of the line, and `/* ... */` which can go over several lines (an unclosed `/*` is an error). Citu has no preprocessor. A line that starts with `#include` is skipped, so a program may begin with `#include <stdio.h>` as in C, but it does not have to. Any other use of the character `#` is a lexical error.
 
 Basic character classes:
 
@@ -438,14 +436,13 @@ escape     = "\n" | "\t" | "\"" | "\\"
 
 A string cannot continue onto a second line and cannot contain a real tab character (use `\t`). A number cannot be followed directly by a letter, so `12abc` is a lexical error. A whole number that does not fit in 64 bits is also a lexical error. A decimal number needs digits on both sides of the dot, so `5.` and `.5` are not valid. A negative number is the minus operator followed by a number.
 
-Keywords (13):
+Keywords (11):
 
 | Keyword | Token type | Same as in C |
 |---|---|---|
 | int | INT | int |
 | float | FLOAT | float |
 | void | VOID | void |
-| kaam | KAAM | (nothing, it is written between the return type and the function name) |
 | agar | AGAR | if |
 | magar | MAGAR | else |
 | jabtak | JABTAK | while |
@@ -453,7 +450,6 @@ Keywords (13):
 | wapsi | WAPSI | return |
 | toro | TORO | break |
 | lagerho | LAGERHO | continue |
-| lagado | LAGADO | = (assignment) |
 | printf | PRINTF | printf |
 
 Operators and delimiters:
@@ -465,16 +461,17 @@ Operators and delimiters:
 | * | STAR | < | LT |
 | / | SLASH | <= | LE |
 | % | PERCENT | > | GT |
-| += | PLUS_ASSIGN | >= | GE |
+| = | ASSIGN | >= | GE |
 | ! | NOT | && | AND |
 | ( | LPAREN | \|\| | OR |
 | ) | RPAREN | ++ | INC |
 | { | LBRACE | -- | DEC |
-| } | RBRACE | -= | MINUS_ASSIGN |
-| , | COMMA | *= | STAR_ASSIGN |
-| ; | SEMI | /= | SLASH_ASSIGN |
+| } | RBRACE | += | PLUS_ASSIGN |
+| , | COMMA | -= | MINUS_ASSIGN |
+| ; | SEMI | *= | STAR_ASSIGN |
+| | | /= | SLASH_ASSIGN |
 
-The lexer always takes the longest match, so `<=` is one token and not `<` followed by `=`. At the end of the input it adds one EOF token. Any other character (for example `@`, `$`, `&`, `|` or a single `=`) is a lexical error.
+The lexer always takes the longest match, so `<=` is one token and not `<` followed by `=`. At the end of the input it adds one EOF token. Any other character (for example `@`, `$`, `&` or `|` alone) is a lexical error.
 
 ### 2.2 Syntax rules (EBNF)
 
@@ -483,13 +480,13 @@ In this notation `{ x }` means zero or more times, `[ x ]` means optional, `|` m
 ```
 program      = { function } ;
 
-function     = type "kaam" ID "(" [ "void" | param { "," param } ] ")" block ;
+function     = type ID "(" [ "void" | param { "," param } ] ")" block ;
 type         = "int" | "float" | "void" ;
 var_type     = "int" | "float" ;
 param        = var_type ID ;
 
 block        = "{" { var_decl ";" | statement } "}" ;
-var_decl     = var_type ID [ "lagado" expr ] ;
+var_decl     = var_type ID [ "=" expr ] ;
 
 statement    = block
              | if_stmt
@@ -502,7 +499,7 @@ statement    = block
              | simple_stmt ";" ;
 
 simple_stmt  = ID ( assign_op expr | "++" | "--" | "(" [ args ] ")" ) ;
-assign_op    = "lagado" | "+=" | "-=" | "*=" | "/=" ;
+assign_op    = "=" | "+=" | "-=" | "*=" | "/=" ;
 
 if_stmt      = "agar" "(" expr ")" statement [ "magar" statement ] ;
 while_stmt   = "jabtak" "(" expr ")" statement ;
@@ -524,11 +521,11 @@ args         = expr { "," expr } ;
 Notes on the rules:
 
 - The start symbol is `program`. A program is a list of functions and there are no global variables.
-- A function header is the return type, then `kaam`, then the name. `kaam` is the Urdu word for work or task. Leaving it out is a syntax error.
+- A function header is the return type, then the name, then the parameters in brackets, the same as in C.
 - A declaration (`var_decl`) is not a statement. It can appear in a block and in the first part of `keliye`, but it cannot be the single statement after `agar`, `magar`, `jabtak` or `keliye`. This is the same as in C.
-- Assignment is a statement and not an expression. So `a lagado b lagado 1;` and `agar (x lagado 1)` are not valid.
+- Assignment is a statement and not an expression. So `a = b = 1;` and `agar (x = 1)` are not valid.
 - A statement that starts with an ID is an assignment, an increment or a function call. The parser looks at the next token to decide.
-- The parser rewrites the short forms while it builds the tree: `x += e` becomes `x lagado x + e`, `x++` becomes `x lagado x + 1`, and `x--` becomes `x lagado x - 1`.
+- The parser rewrites the short forms while it builds the tree: `x += e` becomes `x = x + e`, `x++` becomes `x = x + 1`, and `x--` becomes `x = x - 1`.
 - `printf` is a keyword in Citu. The first thing inside the brackets must be a string literal, and a string cannot be used anywhere else.
 - Dangling else: in `agar (a) agar (b) s1 magar s2` the `magar` belongs to the nearest `agar` (the one with `b`), like in C. See 2.4.
 
@@ -556,7 +553,7 @@ The parser is a recursive descent parser, so the grammar should be LL(1). The EB
 ```
 program       -> function_list
 function_list -> function function_list | eps
-function      -> type KAAM ID LPAREN params RPAREN block
+function      -> type ID LPAREN params RPAREN block
 type          -> INT | FLOAT | VOID
 var_type      -> INT | FLOAT
 params        -> VOID | param param_tail | eps
@@ -566,11 +563,11 @@ block         -> LBRACE item_list RBRACE
 item_list     -> item item_list | eps
 item          -> var_decl SEMI | statement
 var_decl      -> var_type ID init_opt
-init_opt      -> LAGADO expr | eps
+init_opt      -> ASSIGN expr | eps
 statement     -> block | if_stmt | while_stmt | for_stmt | return_stmt | break_stmt | continue_stmt | printf_stmt | simple_stmt SEMI
 simple_stmt   -> ID simple_tail
 simple_tail   -> assign_op expr | INC | DEC | LPAREN args RPAREN
-assign_op     -> LAGADO | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
+assign_op     -> ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
 if_stmt       -> AGAR LPAREN expr RPAREN statement else_part
 else_part     -> MAGAR statement | eps
 while_stmt    -> JABTAK LPAREN expr RPAREN statement
@@ -623,7 +620,7 @@ For a rule that can produce `eps` the choice is made by FOLLOW, which only works
 | params | DECL, VOID | RPAREN |
 | param_tail | COMMA | RPAREN |
 | item_list | STMT, DECL | RBRACE |
-| init_opt | LAGADO | SEMI |
+| init_opt | ASSIGN | SEMI |
 | else_part | MAGAR | STMT, DECL, MAGAR, RBRACE |
 | for_init | DECL, ID | SEMI |
 | for_cond | EXPR | SEMI |
@@ -657,7 +654,7 @@ Scope and declaration:
 - All functions are declared first, so they can be called before the place where they are written. Two functions cannot have the same name.
 - Parameters and the top level of a function body share one scope, so a local variable cannot have the same name as a parameter. Every block and every `keliye` statement gets its own scope.
 - A name can be declared once in a scope. An inner scope can declare the same name again and it hides the outer one.
-- A variable must be declared before it is used. In `int x lagado x;` the right side is looked at before `x` is declared.
+- A variable must be declared before it is used. In `int x = x;` the right side is looked at before `x` is declared.
 - A function name cannot be used as a variable, and a variable cannot be called.
 - `toro` and `lagerho` must be inside a loop.
 
@@ -665,7 +662,7 @@ Functions:
 
 - The number of arguments must match the number of parameters, and each argument is converted to the parameter type.
 - A `void` function cannot return a value and its call cannot be used inside an expression. A function with a return type must use `wapsi` with a value.
-- The program must contain `int kaam main()`. Execution starts there.
+- The program must contain `int main()`. Execution starts there.
 
 printf:
 
@@ -723,7 +720,7 @@ All the token types are listed in one table, `TOKEN_TABLE`, in src/citu.h. Each 
 
 After the lexer reads a word it compares it with the spellings of the keyword rows, and if none of them matches the token is a `T_ID`. For operators it first tries the two character spellings (`==`, `<=`, `++` and so on) and then the one character ones, so the longest match wins. The lexer collects its errors in an `ErrorList` (see 3.6) and keeps going, so one run can report several lexical errors.
 
-The token types are the 13 keyword types (INT, FLOAT, VOID, KAAM, AGAR, MAGAR, JABTAK, KELIYE, WAPSI, TORO, LAGERHO, LAGADO, PRINTF), ID, INT_LIT, FLOAT_LIT, STRING_LIT, the operator and delimiter types listed in section 2.1, and EOF.
+The token types are the 11 keyword types (INT, FLOAT, VOID, AGAR, MAGAR, JABTAK, KELIYE, WAPSI, TORO, LAGERHO, PRINTF), ID, INT_LIT, FLOAT_LIT, STRING_LIT, the operator and delimiter types listed in section 2.1, and EOF.
 
 ### 3.2 Syntax tree (AST)
 
@@ -773,7 +770,7 @@ This is the full list of node kinds, with the names of the fields in the .ast fi
 | Param | name, var_type | name, text | one parameter |
 | Block | body | list | declarations and statements between the braces |
 | VarDecl | var_type, name, init | text, name, a | declaration, init is an expression or null |
-| Assign | name, value | name, a | `name lagado value;` (also made from `+=`, `++` and so on) |
+| Assign | name, value | name, a | `name = value;` (also made from `+=`, `++` and so on) |
 | Printf | format, args | text, list | the format string (escapes already decoded) and the list of expressions |
 | If | cond, then, orelse | a, b, c | then and orelse are statements, orelse can be null |
 | While | cond, body | a, b | body is a statement |
@@ -1005,24 +1002,24 @@ Start of basics.tok:
 # line	col	type	lexeme
 # source: examples/basics.citu
 3	1	INT	int
-3	5	KAAM	kaam
-3	10	ID	main
-3	14	LPAREN	(
-3	15	RPAREN	)
+3	5	ID	main
+3	9	LPAREN	(
+3	10	RPAREN	)
 4	1	LBRACE	{
 5	5	INT	int
 5	9	ID	a
-5	11	LAGADO	lagado
-5	18	INT_LIT	17
-5	20	SEMI	;
+5	11	ASSIGN	=
+5	13	INT_LIT	17
+5	15	SEMI	;
 6	5	INT	int
 6	9	ID	b
-6	11	LAGADO	lagado
-6	18	INT_LIT	5
-6	19	SEMI	;
+6	11	ASSIGN	=
+6	13	INT_LIT	5
+6	14	SEMI	;
 7	5	FLOAT	float
 7	11	ID	rate
-7	16	LAGADO	lagado
+7	16	ASSIGN	=
+7	18	FLOAT_LIT	2.5
 ```
 
 ### 4.2 Syntax tree file (.ast), written by the parser
@@ -1065,7 +1062,7 @@ This has the same JSON layout as the .ast file. It is the same tree after semant
 - Function, Param, VarDecl, Assign, Var and Call nodes have `"sym"` (symbol id),
 - `Cast` nodes are put in where a value has to be converted between int and float.
 
-The line `float price lagado a * rate;` in basics.sast. Here `a` is int and `rate` is float, so `a` is wrapped in a Cast:
+The line `float price = a * rate;` in basics.sast. Here `a` is int and `rate` is float, so `a` is wrapped in a Cast:
 
 ```
 {
@@ -1077,17 +1074,17 @@ The line `float price lagado a * rate;` in basics.sast. Here `a` is int and `rat
   "init": {
     "kind": "Binary",
     "line": 20,
-    "col": 26,
+    "col": 21,
     "op": "*",
     "left": {
       "kind": "Cast",
       "line": 20,
-      "col": 24,
+      "col": 19,
       "to": "float",
       "expr": {
         "kind": "Var",
         "line": 20,
-        "col": 24,
+        "col": 19,
         "name": "a",
         "sym": 2,
         "type": "int"
@@ -1097,7 +1094,7 @@ The line `float price lagado a * rate;` in basics.sast. Here `a` is int and `rat
     "right": {
       "kind": "Var",
       "line": 20,
-      "col": 28,
+      "col": 23,
       "name": "rate",
       "sym": 4,
       "type": "float"
