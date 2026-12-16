@@ -1,6 +1,6 @@
 # Citu compiler
 
-Citu is the C language with Urdu keywords: `agar` is if, `magar` is else, `jabtak` is while, `toro` is break, `keliye` is for, `wapsi` is return, `lagerho` is continue, `lagado` is the assignment sign (`x lagado 5;` instead of `x = 5;`), and a function is written with the word `kaam` after its return type, like `int kaam add(int a, int b)`. Everything else (int, float, void, printf, braces, other operators) is the same as C. This is a compiler for it written in C. It needs only gcc and make.
+Citu is the C language with seven control words written in Urdu: `agar` is if, `magar` is else, `jabtak` is while, `keliye` is for, `wapsi` is return, `toro` is break and `lagerho` is continue. Everything else (int, float, void, printf, `=`, the operators, braces, function headers like `int add(int a, int b)`) is the same as C. A `#include` line is skipped. This is a compiler for it written in C. It needs only gcc and make.
 
 The stages and the file each one writes:
 
