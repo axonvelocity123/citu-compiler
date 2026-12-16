@@ -394,7 +394,7 @@ static void check_main(void)
     if (!sym) {
         error_add(errors, "semantic", 1, 1, "program has no 'main' function");
     } else if (!is(sym->kind, "func") || !is(sym->type, "int") || sym->nparams > 0) {
-        error_add(errors, "semantic", sym->line, 1, "'main' must be declared as: int kaam main()");
+        error_add(errors, "semantic", sym->line, 1, "'main' must be declared as: int main()");
     }
 }
 

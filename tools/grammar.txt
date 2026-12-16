@@ -1,6 +1,6 @@
 program       -> function_list
 function_list -> function function_list | eps
-function      -> type KAAM ID LPAREN params RPAREN block
+function      -> type ID LPAREN params RPAREN block
 type          -> INT | FLOAT | VOID
 var_type      -> INT | FLOAT
 params        -> VOID | param param_tail | eps
@@ -10,11 +10,11 @@ block         -> LBRACE item_list RBRACE
 item_list     -> item item_list | eps
 item          -> var_decl SEMI | statement
 var_decl      -> var_type ID init_opt
-init_opt      -> LAGADO expr | eps
+init_opt      -> ASSIGN expr | eps
 statement     -> block | if_stmt | while_stmt | for_stmt | return_stmt | break_stmt | continue_stmt | printf_stmt | simple_stmt SEMI
 simple_stmt   -> ID simple_tail
 simple_tail   -> assign_op expr | INC | DEC | LPAREN args RPAREN
-assign_op     -> LAGADO | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
+assign_op     -> ASSIGN | PLUS_ASSIGN | MINUS_ASSIGN | STAR_ASSIGN | SLASH_ASSIGN
 if_stmt       -> AGAR LPAREN expr RPAREN statement else_part
 else_part     -> MAGAR statement | eps
 while_stmt    -> JABTAK LPAREN expr RPAREN statement

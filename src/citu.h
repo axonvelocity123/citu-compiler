@@ -58,7 +58,6 @@ void error_print(const Error *e, const char *filename);
     X(T_INT, "INT", "int")                                                     \
     X(T_FLOAT, "FLOAT", "float")                                               \
     X(T_VOID, "VOID", "void")                                                  \
-    X(T_KAAM, "KAAM", "kaam")                                                  \
     X(T_AGAR, "AGAR", "agar")                                                  \
     X(T_MAGAR, "MAGAR", "magar")                                               \
     X(T_JABTAK, "JABTAK", "jabtak")                                            \
@@ -66,7 +65,6 @@ void error_print(const Error *e, const char *filename);
     X(T_WAPSI, "WAPSI", "wapsi")                                               \
     X(T_TORO, "TORO", "toro")                                                  \
     X(T_LAGERHO, "LAGERHO", "lagerho")                                         \
-    X(T_LAGADO, "LAGADO", "lagado")                                            \
     X(T_PRINTF, "PRINTF", "printf")                                            \
     X(T_PLUS, "PLUS", "+")                                                     \
     X(T_MINUS, "MINUS", "-")                                                   \
@@ -75,6 +73,7 @@ void error_print(const Error *e, const char *filename);
     X(T_PERCENT, "PERCENT", "%")                                               \
     X(T_LT, "LT", "<")                                                         \
     X(T_GT, "GT", ">")                                                         \
+    X(T_ASSIGN, "ASSIGN", "=")                                                 \
     X(T_NOT, "NOT", "!")                                                       \
     X(T_LPAREN, "LPAREN", "(")                                                 \
     X(T_RPAREN, "RPAREN", ")")                                                 \

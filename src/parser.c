@@ -28,7 +28,7 @@ static int at_type(void)
 
 static int at_assign(void)
 {
-    return at(T_LAGADO) || at(T_PLUS_ASSIGN) || at(T_MINUS_ASSIGN) || at(T_STAR_ASSIGN) ||
+    return at(T_ASSIGN) || at(T_PLUS_ASSIGN) || at(T_MINUS_ASSIGN) || at(T_STAR_ASSIGN) ||
            at(T_SLASH_ASSIGN);
 }
 
@@ -199,7 +199,7 @@ static Node *var_decl(void)
     Node *n = at_token(K_VarDecl, type_tok);
     n->text = xstrdup(type_tok->lexeme);
     n->name = xstrdup(name->lexeme);
-    if (at(T_LAGADO)) {
+    if (at(T_ASSIGN)) {
         advance();
         n->a = expr();
     }
@@ -212,7 +212,7 @@ static Node *simple_stmt(void)
     if (at_assign()) {
         const Token *op_tok = advance();
         Node *value = expr();
-        if (op_tok->type != T_LAGADO) {
+        if (op_tok->type != T_ASSIGN) {
             Node *target = at_token(K_Var, name_tok);
             target->name = xstrdup(name_tok->lexeme);
             Node *bin = at_token(K_Binary, op_tok);
@@ -248,7 +248,7 @@ static Node *simple_stmt(void)
         stmt->a = call;
         return stmt;
     }
-    fail("'lagado', '++', '--' or '('");
+    fail("'=', '++', '--' or '('");
     return NULL;
 }
 
@@ -405,7 +405,6 @@ static Node *function(void)
         fail("a return type (int, float or void)");
     }
     const Token *type_tok = advance();
-    expect(T_KAAM);
     const Token *name = expect(T_ID);
     expect(T_LPAREN);
     Node *fn = at_token(K_Function, type_tok);
