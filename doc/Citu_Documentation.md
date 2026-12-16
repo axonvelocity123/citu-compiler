@@ -1257,9 +1257,6 @@ Student ID: BSCS23045
 
 Repository URL: https://github.com/axonvelocity123/citu-compiler
 
-The repository is private. The instructor and the TA have access as collaborators:
-
-- umarsuleman@gmail.com
-- mscs24052@itu.edu.pk
+The repository is public, so the instructor and the TA can open it without being added.
 
 This document is in the doc folder of the repository, next to its PDF copy. The three example programs are in the examples folder, the compiler is in the src folder and the grammar file is in the tools folder.
