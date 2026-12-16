@@ -1,0 +1,203 @@
+Citu compiler test results
+This log was made by running the commands below on a Linux machine, on 17 December 2026.
+
+$ make check
+gcc -std=c11 -Wall -Wextra -O2 -o citu src/main.c src/common.c src/tokens.c src/lexer.c src/ast.c src/parser.c src/symbols.c src/semantic.c src/codegen.c src/vm.c -lm
+gcc -std=c11 -Wall -Wextra -O2 -o tools/ll1_check tools/ll1_check.c
+sh tests/run_tests.sh
+71 passed, 0 failed
+
+$ ./citu exec examples/basics.citu
+a = 17, b = 5
+a + b = 22
+a - b = 12
+a * b = 85
+a / b = 3
+a % b = 2
+total = 88
+price = 42.500000
+price / 4 = 10.62
+price stored in an int = 42
+neg = -7
+a > b gives 1
+a == b gives 0
+both true: 1
+either true: 0
+not: 1
+total after updates = 186
+total = 186
+inner x = 100
+outer x = 1
+seconds in a day = 86400
+
+$ ./citu -O exec examples/basics.citu
+a = 17, b = 5
+a + b = 22
+a - b = 12
+a * b = 85
+a / b = 3
+a % b = 2
+total = 88
+price = 42.500000
+price / 4 = 10.62
+price stored in an int = 42
+neg = -7
+a > b gives 1
+a == b gives 0
+both true: 1
+either true: 0
+not: 1
+total after updates = 186
+total = 186
+inner x = 100
+outer x = 1
+seconds in a day = 86400
+
+$ ./citu exec examples/loops.citu
+sum of 1 to 10 = 55
+even or odd:
+1 is odd
+2 is even
+3 is odd
+4 is even
+5 is odd
+6 is even
+grade B
+primes up to 30:
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+odd numbers up to 10 using continue:
+1 3 5 7 9 
+
+$ ./citu -O exec examples/loops.citu
+sum of 1 to 10 = 55
+even or odd:
+1 is odd
+2 is even
+3 is odd
+4 is even
+5 is odd
+6 is even
+grade B
+primes up to 30:
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+odd numbers up to 10 using continue:
+1 3 5 7 9 
+
+$ ./citu exec examples/functions.citu
+add(4, 9) = 13
+5! = 120
+10! = 3628800
+gcd(48, 18) = 6
+average = 81.000000
+fib(0) = 0
+fib(1) = 1
+fib(2) = 1
+fib(3) = 2
+fib(4) = 3
+fib(5) = 5
+fib(6) = 8
+fib(7) = 13
+fib(8) = 21
+fib(9) = 34
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+
+$ ./citu -O exec examples/functions.citu
+add(4, 9) = 13
+5! = 120
+10! = 3628800
+gcd(48, 18) = 6
+average = 81.000000
+fib(0) = 0
+fib(1) = 1
+fib(2) = 1
+fib(3) = 2
+fib(4) = 3
+fib(5) = 5
+fib(6) = 8
+fib(7) = 13
+fib(8) = 21
+fib(9) = 34
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+
+$ ./tools/ll1_check
+non-terminal    FIRST                                                                 FOLLOW
+program         FLOAT INT VOID eps                                                    $
+function_list   FLOAT INT VOID eps                                                    $
+function        FLOAT INT VOID                                                        $ FLOAT INT VOID
+type            FLOAT INT VOID                                                        ID
+var_type        FLOAT INT                                                             ID
+params          FLOAT INT VOID eps                                                    RPAREN
+param_tail      COMMA eps                                                             RPAREN
+param           FLOAT INT                                                             COMMA RPAREN
+block           LBRACE                                                                $ AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO VOID WAPSI
+item_list       AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE PRINTF TORO WAPSI eps  RBRACE
+item            AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE PRINTF TORO WAPSI      AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE PRINTF RBRACE TORO WAPSI
+var_decl        FLOAT INT                                                             SEMI
+init_opt        ASSIGN eps                                                            SEMI
+statement       AGAR ID JABTAK KELIYE LAGERHO LBRACE PRINTF TORO WAPSI                AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+simple_stmt     ID                                                                    RPAREN SEMI
+simple_tail     ASSIGN DEC INC LPAREN MINUS_ASSIGN PLUS_ASSIGN SLASH_ASSIGN STAR_ASSIGNRPAREN SEMI
+assign_op       ASSIGN MINUS_ASSIGN PLUS_ASSIGN SLASH_ASSIGN STAR_ASSIGN              FLOAT_LIT ID INT_LIT LPAREN MINUS NOT
+if_stmt         AGAR                                                                  AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+else_part       MAGAR eps                                                             AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+while_stmt      JABTAK                                                                AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+for_stmt        KELIYE                                                                AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+for_init        FLOAT ID INT eps                                                      SEMI
+for_cond        FLOAT_LIT ID INT_LIT LPAREN MINUS NOT eps                             SEMI
+for_update      ID eps                                                                RPAREN
+return_stmt     WAPSI                                                                 AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+return_val      FLOAT_LIT ID INT_LIT LPAREN MINUS NOT eps                             SEMI
+break_stmt      TORO                                                                  AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+continue_stmt   LAGERHO                                                               AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+printf_stmt     PRINTF                                                                AGAR FLOAT ID INT JABTAK KELIYE LAGERHO LBRACE MAGAR PRINTF RBRACE TORO WAPSI
+print_args      COMMA eps                                                             RPAREN
+args            FLOAT_LIT ID INT_LIT LPAREN MINUS NOT eps                             RPAREN
+expr_tail       COMMA eps                                                             RPAREN
+expr            FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 COMMA RPAREN SEMI
+or_tail         OR eps                                                                COMMA RPAREN SEMI
+and_expr        FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 COMMA OR RPAREN SEMI
+and_tail        AND eps                                                               COMMA OR RPAREN SEMI
+eq_expr         FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 AND COMMA OR RPAREN SEMI
+eq_tail         EQ NE eps                                                             AND COMMA OR RPAREN SEMI
+eqop            EQ NE                                                                 FLOAT_LIT ID INT_LIT LPAREN MINUS NOT
+rel_expr        FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 AND COMMA EQ NE OR RPAREN SEMI
+rel_tail        GE GT LE LT eps                                                       AND COMMA EQ NE OR RPAREN SEMI
+relop           GE GT LE LT                                                           FLOAT_LIT ID INT_LIT LPAREN MINUS NOT
+add_expr        FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 AND COMMA EQ GE GT LE LT NE OR RPAREN SEMI
+add_tail        MINUS PLUS eps                                                        AND COMMA EQ GE GT LE LT NE OR RPAREN SEMI
+addop           MINUS PLUS                                                            FLOAT_LIT ID INT_LIT LPAREN MINUS NOT
+mul_expr        FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 AND COMMA EQ GE GT LE LT MINUS NE OR PLUS RPAREN SEMI
+mul_tail        PERCENT SLASH STAR eps                                                AND COMMA EQ GE GT LE LT MINUS NE OR PLUS RPAREN SEMI
+mulop           PERCENT SLASH STAR                                                    FLOAT_LIT ID INT_LIT LPAREN MINUS NOT
+unary           FLOAT_LIT ID INT_LIT LPAREN MINUS NOT                                 AND COMMA EQ GE GT LE LT MINUS NE OR PERCENT PLUS RPAREN SEMI SLASH STAR
+primary         FLOAT_LIT ID INT_LIT LPAREN                                           AND COMMA EQ GE GT LE LT MINUS NE OR PERCENT PLUS RPAREN SEMI SLASH STAR
+call_opt        LPAREN eps                                                            AND COMMA EQ GE GT LE LT MINUS NE OR PERCENT PLUS RPAREN SEMI SLASH STAR
+
+1 conflict(s), grammar is not LL(1)
+  else_part on MAGAR: MAGAR statement  |  eps
